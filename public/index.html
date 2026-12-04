@@ -1642,10 +1642,10 @@ async function askHuman(url,my){
   if(!ok||!window.turnstile){ pvSay("Preview isn't available right now. Please try again later.","err"); return; }
   pvSay("Please confirm you're a person to see the preview.","");
   const holder=document.createElement("div"); pvBody.appendChild(holder);
-  window.turnstile.ready(()=>{
-    if(my!==pvSeq) return;
-    pvWidget=window.turnstile.render(holder,{sitekey:TURNSTILE_SITE_KEY,callback:t=>{ if(my===pvSeq) showPreview(url,t); }});
-  });
+  /* no turnstile.ready() here: it throws when api.js is loaded async; loadTurnstile() has already waited for the script */
+  const failed=()=>{ if(my===pvSeq) pvSay("Preview isn't available right now. Please try again later.","err"); };
+  try{ pvWidget=window.turnstile.render(holder,{sitekey:TURNSTILE_SITE_KEY,callback:t=>{ if(my===pvSeq) showPreview(url,t); },"error-callback":failed}); }
+  catch(_){ failed(); }
 }
 async function showPreview(url,token){
   const my=++pvSeq;

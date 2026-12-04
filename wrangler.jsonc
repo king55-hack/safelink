@@ -17,6 +17,9 @@
     { "name": "ADMIN_LIMITER", "namespace_id": "1003", "simple": { "limit": 20, "period": 60 } },
     { "name": "PREVIEW_LIMITER", "namespace_id": "1004", "simple": { "limit": 3, "period": 60 } }
   ],
+  // Exact per-visitor burst limit for all /api/ paths together (src/ip-limiter.ts); SQLite-backed classes work on the free plan
+  "durable_objects": { "bindings": [{ "name": "LIMITER", "class_name": "IpLimiter" }] },
+  "migrations": [{ "tag": "v1-iplimiter", "new_sqlite_classes": ["IpLimiter"] }],
   // Custom domain (DNS + certificate are created automatically; the zone must be in this Cloudflare account)
   "routes": [{ "pattern": "safelink.rajanrimal.com.np", "custom_domain": true }],
   // Community scam reports (D1). Create your own with `npx wrangler d1 create safelink-reports` and put its id here.

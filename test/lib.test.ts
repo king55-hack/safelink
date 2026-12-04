@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockedReason, parseInput, parseRdap, registrableDomain, csvCell, csvRow, sanitizeContact } from "../src/lib.ts";
+import { blockedReason, parseInput, parseRdap, registrableDomain, csvCell, csvRow, sanitizeContact, burstHit } from "../src/lib.ts";
 
 test("registrableDomain", () => {
   assert.equal(registrableDomain("a.b.example.com"), "example.com");
@@ -160,4 +160,12 @@ test("ipBucket groups IPv6 by /64", () => {
   assert.equal(ipBucket("2001:db8:1:2:aaaa:bbbb:cccc:dddd"), ipBucket("2001:0db8:0001:0002::1"));
   assert.notEqual(ipBucket("2001:db8:1:2::1"), ipBucket("2001:db8:1:3::1"));
   assert.equal(ipBucket("2001:db8::1"), "2001:db8:0:0::/64");
+});
+
+test("burstHit allows max per window, then blocks", () => {
+  const s = { hits: [] as number[], blockedUntil: 0 };
+  for (let i = 0; i < 3; i++) assert.equal(burstHit(s, 1000 + i, 3, 10_000, 10_000).ok, true);
+  assert.deepEqual(burstHit(s, 1100, 3, 10_000, 10_000), { ok: false, retryAfter: 10 });
+  assert.equal(burstHit(s, 6000, 3, 10_000, 10_000).ok, false);
+  assert.equal(burstHit(s, 11_101, 3, 10_000, 10_000).ok, true);
 });

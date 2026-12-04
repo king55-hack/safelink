@@ -1,8 +1,13 @@
 import puppeteer from "@cloudflare/puppeteer";
+import { IpLimiter } from "./ip-limiter.ts";
 import { connect } from "cloudflare:sockets";
 import { PREVIEW_SKIP_TYPES, allowPreviewRequest, blockedReason, csvRow, sanitizeContact, ipBucket, parseInput, parseRdap, pageParams, parseVtStats, registrableDomain, sanitizeReport, summarizeCerts, timingSafeEqualBytes, vtUrlId, type CertSummary, type RdapInfo, type VtStats } from "./lib.ts";
 
+export { IpLimiter };
+
 export interface Env {
+  /** Exact per-visitor burst limit across all /api/ paths (Durable Object, see ip-limiter.ts) */
+  LIMITER?: DurableObjectNamespace<IpLimiter>;
   ASSETS: Fetcher;
   /** Optional: Google Safe Browsing v4 key (wrangler secret put SAFE_BROWSING_KEY) */
   SAFE_BROWSING_KEY?: string;
@@ -371,10 +376,6 @@ async function handlePreview(request: Request, env: Env): Promise<Response> {
   if (request.method !== "POST") return json({ error: "use POST" }, 405);
   if (!env.BROWSER) return json({ error: "preview unavailable" }, 503);
 
-  if (env.PREVIEW_LIMITER) {
-    const { success } = await env.PREVIEW_LIMITER.limit({ key: request.headers.get("cf-connecting-ip") ?? "unknown" });
-    if (!success) return new Response(JSON.stringify({ error: "rate limited" }), { status: 429, headers: { "content-type": "application/json; charset=utf-8", "retry-after": "60", "cache-control": "no-store" } });
-  }
   if (Number(request.headers.get("content-length") ?? 0) > 4096) return json({ error: "request too large" }, 413);
 
   let body: any;
@@ -391,6 +392,13 @@ async function handlePreview(request: Request, env: Env): Promise<Response> {
   if (hit) return json({ image: await hit.text(), cached: true });
 
   // only a person may start a new browser: bots would otherwise use up the whole day's free previews
+  if (env.TURNSTILE_SECRET && !body?.token) return json({ error: "verification required" }, 403); // the page now shows the check
+
+  // per-visitor pace, counted only for real attempts so the "show me the check" round trip above doesn't use it up
+  if (env.PREVIEW_LIMITER) {
+    const { success } = await env.PREVIEW_LIMITER.limit({ key: request.headers.get("cf-connecting-ip") ?? "unknown" });
+    if (!success) return new Response(JSON.stringify({ error: "rate limited" }), { status: 429, headers: { "content-type": "application/json; charset=utf-8", "retry-after": "60", "cache-control": "no-store" } });
+  }
   if (env.TURNSTILE_SECRET && !(await verifyTurnstile(body?.token, env.TURNSTILE_SECRET, request.headers.get("cf-connecting-ip") ?? ""))) {
     return json({ error: "verification required" }, 403);
   }
@@ -552,9 +560,26 @@ async function handleAdmin(request: Request, env: Env, url: URL): Promise<Respon
   }
 }
 
+/** Seconds the visitor has to wait, or 0 to let the request through. Fails open: a limiter problem never takes the site down. */
+async function burstWait(request: Request, env: Env): Promise<number> {
+  const ip = request.headers.get("cf-connecting-ip");
+  if (!env.LIMITER || !ip) return 0;
+  try {
+    const name = env.REPORT_SALT ? await hmacHex(env.REPORT_SALT, "burst|" + ipBucket(ip)) : ipBucket(ip);
+    const r = await env.LIMITER.get(env.LIMITER.idFromName(name)).hit();
+    return r.ok ? 0 : r.retryAfter;
+  } catch {
+    return 0;
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/")) {
+      const wait = await burstWait(request, env);
+      if (wait) return new Response(JSON.stringify({ error: "rate limited" }), { status: 429, headers: { "content-type": "application/json; charset=utf-8", "retry-after": String(wait), "cache-control": "no-store" } });
+    }
     if (pathname === "/api/check") return handleCheck(request, env);
     if (pathname === "/api/report") return handleReport(request, env);
     if (pathname === "/api/preview") return handlePreview(request, env);

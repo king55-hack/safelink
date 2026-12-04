@@ -204,3 +204,17 @@ export function ipBucket(ip: string): string {
   const full = tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
   return full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
 }
+
+/** Short-burst limit for one visitor: at most `max` hits per window; going over blocks for `blockMs`. Mutates `state`. */
+export interface BurstState { hits: number[]; blockedUntil: number }
+export function burstHit(state: BurstState, now: number, max: number, windowMs: number, blockMs: number): { ok: boolean; retryAfter: number } {
+  if (now < state.blockedUntil) return { ok: false, retryAfter: Math.ceil((state.blockedUntil - now) / 1000) };
+  state.hits = state.hits.filter((t) => now - t < windowMs);
+  if (state.hits.length >= max) {
+    state.blockedUntil = now + blockMs;
+    state.hits = [];
+    return { ok: false, retryAfter: Math.ceil(blockMs / 1000) };
+  }
+  state.hits.push(now);
+  return { ok: true, retryAfter: 0 };
+}

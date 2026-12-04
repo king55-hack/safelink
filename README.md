@@ -98,6 +98,7 @@ With `VIRUSTOTAL_KEY` set, the Worker asks VirusTotal what its security engines 
 
 - Per-minute limiters (`ratelimits`) are approximate, so there are also daily caps counted in D1 (`migrations/0004_usage_daily.sql`): `CHECK_IP_DAILY_MAX` (150) and `PREVIEW_IP_DAILY_MAX` (10) per visitor (HMAC of IP or IPv6 /64, needs `REPORT_SALT`), and `VT_DAILY_MAX` (450) VirusTotal calls for the whole site.
 - A new preview needs a Turnstile token when `TURNSTILE_SECRET` is set (cached previews do not).
+- All `/api/` paths together are limited to 20 requests per 10 seconds per visitor by a Durable Object (`src/ip-limiter.ts`, memory only).
 - For a flood of requests, add a Cloudflare WAF rate limiting rule on `/api/*` as well.
 
 ## Phone, sharing and history
