@@ -3,12 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <meta name="description" content="Paste a link or scan a QR code. SafeLink checks look-alike names, redirects, domain age, security certificates and scam databases, and explains the result in plain words. Free. English, 日本語, नेपाली.">
 <link rel="canonical" href="https://safelink.rajanrimal.com.np/">
+<!-- hreflang:start -->
+<link rel="alternate" hreflang="en" href="https://safelink.rajanrimal.com.np/en/">
+<link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/">
+<link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/">
+<link rel="alternate" hreflang="x-default" href="https://safelink.rajanrimal.com.np/">
+<!-- hreflang:end -->
 <meta name="theme-color" content="#12294A">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SafeLink">
 <meta property="og:title" content="SafeLink — Check if a link is safe before you click">
@@ -286,12 +292,16 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
+  .guide-card{display:block;margin:14px auto 0;max-width:640px;padding:13px 16px;border-radius:12px;background:var(--accent-tint);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;text-align:center}
+  .guide-card:hover{border-color:var(--accent)}
+  .guide-card[hidden]{display:none}
+  .foot-guides{margin-top:6px}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <div class="brand"><img src="logo.webp" alt="SafeLink — Trusted web checker" width="635" height="216"></div>
+    <div class="brand"><img src="/logo.webp" alt="SafeLink — Trusted web checker" width="635" height="216"></div>
     <div class="lang">
       <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke-linecap="round"/></svg>
@@ -348,6 +358,7 @@
         <ul class="links-list" id="linksList"></ul>
       </div>
     </div>
+    <a class="guide-card" id="guideCard" href="/ne/sms-scam" hidden></a>
   </section>
 
   <section id="result" aria-live="polite"></section>
@@ -404,13 +415,14 @@
     <b data-i18n>Your privacy:</b> <span data-i18n>SafeLink first checks the link's address and structure in your browser. For a deeper check, the link (without anything after “?” or “#”) is sent to our server, which also asks other security services (such as Google Safe Browsing and VirusTotal) about it. We don't store the links you check, but our host, Cloudflare, may log requests. See Privacy & About for details.</span>
     <br><b data-i18n>Good to know:</b> <span data-i18n>SafeLink reads the warning signs in the link itself, then (when online) follows redirects and checks the domain's age through a secure backend. No tool can guarantee a link is safe.</span>
   </div>
-  <div class="foot-links"><button class="linkbtn" type="button" id="footReport" data-i18n>Report a scam</button><a href="after-click.html" id="footAfter" data-i18n>I already clicked a link</a><a href="privacy.html" data-i18n>Privacy &amp; About</a></div>
+  <div class="foot-links"><button class="linkbtn" type="button" id="footReport" data-i18n>Report a scam</button><a href="/after-click.html" id="footAfter" data-i18n>I already clicked a link</a><a href="/privacy.html" id="footPrivacy" data-i18n>Privacy &amp; About</a></div>
+  <div class="foot-links foot-guides"><a href="/ja/sms-scam" lang="ja">SMS詐欺の見分け方（やさしい日本語）</a><a href="/ne/sms-scam" lang="ne">यो SMS ठगी हो? (नेपाली गाइड)</a></div>
   <div class="foot-mark">SafeLink <span data-i18n>— Cybersecurity for everyone, not just experts.</span></div>
 </footer>
 
 <div id="toast"></div>
 
-<script src="vendor/jsQR.min.js"></script>
+<script src="/vendor/jsQR.min.js"></script>
 <script>
 /* =========================================================================
    SafeLink — client-side link risk analysis + on-demand translation
@@ -782,7 +794,7 @@ function render(r,keepHint){
   if(/^https?:\/\//i.test(r.url)) html+='<div class="rp-open-row"><button class="linkbtn" type="button" data-preview="1"><span data-i18n>Show a safe preview</span></button></div>';
   html+='<div class="act-row"><button class="linkbtn" type="button" data-report="1"><span data-i18n>Report this link as a scam</span></button>';
   html+='<button class="linkbtn" type="button" data-share="1"><span data-i18n>Share this result</span></button>';
-  if(r.verdict!=="safe") html+='<a href="after-click.html" class="after-link" data-i18n>I already clicked it. What do I do?</a>';
+  if(r.verdict!=="safe") html+='<a href="/after-click.html" class="after-link" data-i18n>I already clicked it. What do I do?</a>';
   html+='</div></div>';
 
   lastResult=r;
@@ -1467,19 +1479,31 @@ function saveCache(code){try{localStorage.setItem("sl_tr_"+code,JSON.stringify(c
 
 let translating=false, pendingLang=null;
 const PAGE_META={
+  en:{t:"SafeLink — Check if a link is safe before you click",d:"Paste a link or scan a QR code. SafeLink checks look-alike names, redirects, domain age, security certificates and scam databases, and explains the result in plain words. Free. English, 日本語, नेपाली."},
   ne:{t:"SafeLink — क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्",d:"लिङ्क टाँस्नुहोस् वा QR कोड स्क्यान गर्नुहोस्। SafeLink ले मिल्दोजुल्दो नाम, रिडाइरेक्ट, डोमेनको उमेर, सुरक्षा प्रमाणपत्र र ठगी डाटाबेस जाँचेर सजिलो भाषामा नतिजा बुझाउँछ। निःशुल्क।"},
   ja:{t:"SafeLink — クリックする前にリンクの安全性を確認",d:"リンクを貼り付けるかQRコードをスキャンするだけ。そっくりな名前、リダイレクト、ドメインの登録からの経過年数、セキュリティ証明書、詐欺データベースを確認し、わかりやすい言葉で結果を説明します。無料。"}
 };
-const EN_META={t:document.title,d:(document.querySelector('meta[name="description"]')||{}).content||""};
 function applyPageMeta(code){
-  const m=PAGE_META[code]||{t:EN_META.t,d:EN_META.d};
+  const m=PAGE_META[code]||PAGE_META.en;
   document.title=m.t;
   const el=document.querySelector('meta[name="description"]'); if(el) el.setAttribute("content",m.d);
+}
+/* English, Japanese and Nepali have their own address (/en/, /ja/, /ne/); machine-translated languages stay on / */
+function syncAddress(code){
+  if(!/^https?:$/.test(location.protocol)||!/^\/((en|ja|ne)\/(index\.html)?)?$/.test(location.pathname)) return;
+  const want=PAGE_META[code]?"/"+code+"/":"/";
+  if(location.pathname!==want&&!(code==="en"&&location.pathname==="/")) try{window.history.replaceState(null,"",want);}catch(_){}
+}
+const GUIDES={ja:"📩 このSMSは詐欺？ やさしい日本語のガイドを読む →",ne:"📩 यो SMS ठगी हो? नेपाली गाइड पढ्नुहोस् →"};
+function showGuideCard(code){
+  const a=document.getElementById("guideCard"); a.hidden=!GUIDES[code];
+  if(GUIDES[code]){ a.href="/"+code+"/sms-scam"; a.textContent=GUIDES[code]; a.lang=code; }
 }
 async function setLanguage(code,enName){
   captureStrings();
   currentLang=code;
   applyPageMeta(code);
+  syncAddress(code); showGuideCard(code);
   try{localStorage.setItem("sl_lang",code);}catch(_){}
   document.getElementById("langLabel").textContent=enName;
   document.documentElement.dir=RTL.has(code)?"rtl":"ltr";
@@ -1767,14 +1791,14 @@ function showMsg(m){
       +'<div class="ft-detail" data-i18n>'+escapeHtml(s.detail)+'</div>'+(s.extra?'<div class="ft-extra">'+escapeHtml(s.extra)+'</div>':'')+'</div></div>';
   }
   h+='<div class="advice">'+ICONS.bulb+'<div><div class="ft-title" data-i18n>What to do</div><p data-i18n>'+MSGADVICE[m.verdict]+'</p></div></div>';
-  if(m.verdict!=="safe") h+='<div class="act-row"><a href="after-click.html" class="after-link" data-i18n>I already clicked it. What do I do?</a></div>';
+  if(m.verdict!=="safe") h+='<div class="act-row"><a href="/after-click.html" class="after-link" data-i18n>I already clicked it. What do I do?</a></div>';
   h+='<p class="msg-note" data-i18n>The message text is checked only on your device and is never sent. A link is sent to our server only when you check it.</p>';
   msgBox.className="msgbox "+m.verdict; msgBox.innerHTML=h; msgBox.hidden=false; reapplyLang();
 }
 /* the help page opens in the visitor's language */
 document.addEventListener("click",e=>{
   const a=e.target.closest&&e.target.closest("a.after-link, #footAfter"); if(!a) return;
-  a.href=(currentLang==="ja"||currentLang==="ne")?"after-click.html?lang="+currentLang:"after-click.html";
+  a.href=(currentLang==="ja"||currentLang==="ne")?"/after-click.html?lang="+currentLang:"/after-click.html";
 });
 
 /* ---------- share the result as a picture (host only, never the full link) ---------- */
@@ -1897,12 +1921,12 @@ histToggle.addEventListener("click",()=>{
 
 /* offline shell + installable app */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
-  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{});});
 }
 renderHistory();
 /* open the privacy page in the language the visitor is using */
-document.querySelector('.foot-links a[href^="privacy.html"]').addEventListener("click",e=>{
-  e.currentTarget.href = (currentLang==="ja"||currentLang==="ne") ? "privacy.html?lang="+currentLang : "privacy.html";
+document.getElementById("footPrivacy").addEventListener("click",e=>{
+  e.currentTarget.href = (currentLang==="ja"||currentLang==="ne") ? "/privacy.html?lang="+currentLang : "/privacy.html";
 });
 
 /* init */
@@ -1910,8 +1934,16 @@ captureStrings();
 (function restoreLanguage(){
   let saved=""; try{saved=localStorage.getItem("sl_lang")||"";}catch(_){}
   const q=new URLSearchParams(location.search).get("lang");
-  const code=q||saved; if(!code||code==="en") return;
+  const m=location.pathname.match(/^\/(en|ja|ne)\//);
+  const code=q||(m&&m[1])||saved; if(!code||(code==="en"&&!m&&!q)) return;
   const l=LANGS.find(x=>x[0]===code); if(l) setLanguage(l[0],l[1]);
+})();
+/* a message typed on a guide page arrives through this tab's storage, so it never appears in an address or a server log */
+(function fromGuide(){
+  let t=""; try{t=sessionStorage.getItem("sl_prefill")||""; sessionStorage.removeItem("sl_prefill");}catch(_){}
+  if(!t) return;
+  document.getElementById("url").value=t.replace(/\s+/g," ").slice(0,1000);
+  runCheck();
 })();
 document.getElementById("url").focus();
 </script>

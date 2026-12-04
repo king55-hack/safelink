@@ -1,5 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://safelink.rajanrimal.com.np/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://safelink.rajanrimal.com.np/privacy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/</loc><changefreq>monthly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safelink.rajanrimal.com.np/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safelink.rajanrimal.com.np/"/>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/en/</loc><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safelink.rajanrimal.com.np/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safelink.rajanrimal.com.np/"/>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/ja/</loc><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safelink.rajanrimal.com.np/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safelink.rajanrimal.com.np/"/>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/ne/</loc><changefreq>monthly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safelink.rajanrimal.com.np/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safelink.rajanrimal.com.np/"/>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/ja/sms-scam</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/sms-scam"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/sms-scam"/>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/ne/sms-scam</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/sms-scam"/>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/sms-scam"/>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/after-click</loc><changefreq>monthly</changefreq><priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://safelink.rajanrimal.com.np/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority>
+  </url>
 </urlset>

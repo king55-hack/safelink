@@ -101,6 +101,11 @@ With `VIRUSTOTAL_KEY` set, the Worker asks VirusTotal what its security engines 
 - All `/api/` paths together are limited to 20 requests per 10 seconds per visitor by a Durable Object (`src/ip-limiter.ts`, memory only).
 - For a flood of requests, add a Cloudflare WAF rate limiting rule on `/api/*` as well.
 
+## Languages and guides
+
+- `/en/`, `/ja/` and `/ne/` are generated from `public/index.html` with `npm run build` (a test fails if you forget). They carry their own title, description, canonical address and `hreflang` links; `/` is the `x-default`.
+- Guides: `/ja/sms-scam` (easy Japanese with furigana) and `/ne/sms-scam` (Nepali). Add new pages to `public/sitemap.xml`.
+
 ## Phone, sharing and history
 
 - **Share to SafeLink:** installed as an app (Android Chrome/Edge), SafeLink appears in the phone's Share menu, so a suspicious link in SMS/WhatsApp can be sent straight to it (`share_target` in `manifest.webmanifest`). iOS does not support this for web apps; use the in-page paste instead.

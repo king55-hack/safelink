@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<!-- Generated from public/index.html by scripts/build-pages.mjs. Do not edit. -->
+<html lang="ne" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="description" content="लिङ्क टाँस्नुहोस् वा QR कोड स्क्यान गर्नुहोस्। SafeLink ले मिल्दोजुल्दो नाम, रिडाइरेक्ट, डोमेनको उमेर, सुरक्षा प्रमाणपत्र र ठगी डाटाबेस जाँचेर सजिलो भाषामा नतिजा बुझाउँछ। निःशुल्क।">
+<link rel="canonical" href="https://safelink.rajanrimal.com.np/ne/">
+<!-- hreflang:start -->
+<link rel="alternate" hreflang="en" href="https://safelink.rajanrimal.com.np/en/">
+<link rel="alternate" hreflang="ja" href="https://safelink.rajanrimal.com.np/ja/">
+<link rel="alternate" hreflang="ne" href="https://safelink.rajanrimal.com.np/ne/">
+<link rel="alternate" hreflang="x-default" href="https://safelink.rajanrimal.com.np/">
+<!-- hreflang:end -->
+<meta name="theme-color" content="#12294A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SafeLink">
+<meta property="og:title" content="SafeLink — क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्">
+<meta property="og:description" content="लिङ्क टाँस्नुहोस् वा QR कोड स्क्यान गर्नुहोस्। SafeLink ले मिल्दोजुल्दो नाम, रिडाइरेक्ट, डोमेनको उमेर, सुरक्षा प्रमाणपत्र र ठगी डाटाबेस जाँचेर सजिलो भाषामा नतिजा बुझाउँछ। निःशुल्क।">
+<meta property="og:locale" content="ne_NP">
+<meta property="og:url" content="https://safelink.rajanrimal.com.np/ne/">
+<meta property="og:image" content="https://safelink.rajanrimal.com.np/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SafeLink — Trusted web checker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SafeLink — क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्">
+<meta name="twitter:description" content="लिङ्क टाँस्नुहोस् वा QR कोड स्क्यान गर्नुहोस्। SafeLink ले मिल्दोजुल्दो नाम, रिडाइरेक्ट, डोमेनको उमेर, सुरक्षा प्रमाणपत्र र ठगी डाटाबेस जाँचेर सजिलो भाषामा नतिजा बुझाउँछ। निःशुल्क।">
+<meta name="twitter:image" content="https://safelink.rajanrimal.com.np/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SafeLink","url":"https://safelink.rajanrimal.com.np/","applicationCategory":"SecurityApplication","operatingSystem":"Any","description":"Check if a link or QR code is safe before you click.","inLanguage":["en","ja","ne"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<title>SafeLink — क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12294A;        /* trust navy */
+    --ink-soft:#33455f;
+    --canvas:#eef2f7;     /* cool light */
+    --surface:#ffffff;
+    --line:#dbe3ec;
+    --muted:#64717f;
+    --accent:#1795ad;     /* teal action */
+    --accent-dark:#127e93;
+    --accent-tint:#e4f4f7;
+    --safe:#1a9e5f;
+    --safe-tint:#e6f6ee;
+    --warn:#d98a12;
+    --warn-tint:#fdf2df;
+    --danger:#d83a3a;
+    --danger-tint:#fbe8e8;
+    --shadow:0 10px 30px -12px rgba(18,41,74,.28);
+    --radius:16px;
+    --disp:"Space Grotesk", "Inter", system-ui, sans-serif;
+    --body:"Inter", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 500px at 82% -8%, #dcecf0 0%, rgba(220,236,240,0) 60%),
+      radial-gradient(900px 480px at -5% 8%, #e3e9f4 0%, rgba(227,233,244,0) 55%),
+      var(--canvas);
+    min-height:100vh;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  [dir="rtl"] body{direction:rtl}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header{padding:22px 0 8px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;color:var(--ink)}
+  .brand img{height:46px;width:auto;display:block}
+  .brand .mark{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;background:var(--ink);border-radius:9px}
+  .brand .mark svg{width:19px;height:19px}
+
+  /* language control */
+  .lang{position:relative}
+  .lang-btn{
+    display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    color:var(--ink);font-family:var(--body);font-size:.9rem;font-weight:600;
+    padding:9px 13px;border-radius:11px;cursor:pointer;box-shadow:0 1px 2px rgba(18,41,74,.04);transition:.15s;
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .lang-btn svg{width:16px;height:16px}
+  .lang-panel{
+    position:absolute;right:0;top:calc(100% + 8px);width:280px;max-width:78vw;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px;z-index:40;display:none;
+  }
+  [dir="rtl"] .lang-panel{right:auto;left:0}
+  .lang-panel.open{display:block}
+  .lang-search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:var(--body);font-size:.9rem;margin-bottom:8px}
+  .lang-search:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .lang-list{max-height:290px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+  .lang-item{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:start;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;font-family:var(--body);font-size:.9rem;color:var(--ink)}
+  .lang-item:hover{background:var(--accent-tint)}
+  .lang-item.active{background:var(--ink);color:#fff}
+  .lang-item small{color:var(--muted);font-size:.72rem}
+  .lang-sep{font-size:.72rem;color:var(--muted);padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:4px}
+  .lang-item.active small{color:#c9d6e6}
+
+  /* ---------- hero ---------- */
+  .hero{padding:30px 0 6px;text-align:center}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(1.9rem,5vw,2.85rem);line-height:1.08;letter-spacing:-.02em;margin:.2em 0 .35em}
+  .hero p.sub{font-size:1.06rem;color:var(--ink-soft);max-width:34ch;margin:0 auto 26px}
+
+  .checker{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;text-align:start}
+  .field{display:flex;gap:10px;flex-wrap:wrap}
+  .input-shell{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:#fbfcfe;transition:.15s}
+  .input-shell:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+  .input-shell svg{width:18px;height:18px;flex:0 0 auto;color:var(--muted)}
+  #url{flex:1;border:0;background:none;padding:15px 0;font-family:var(--body);font-size:1rem;color:var(--ink);min-width:0}
+  #url:focus{outline:none}
+  .btn{
+    border:0;border-radius:12px;padding:15px 22px;font-family:var(--body);font-weight:650;font-size:1rem;cursor:pointer;
+    background:var(--accent);color:#fff;transition:.15s;white-space:nowrap;
+  }
+  .btn:hover{background:var(--accent-dark)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+  .examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .examples .lbl{font-size:.82rem;color:var(--muted);font-weight:600}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:.82rem;font-family:var(--body);color:var(--ink-soft);cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-tint)}
+
+  .hint{margin-top:10px;font-size:.82rem;color:var(--danger);min-height:1em}
+
+  /* ---------- result ---------- */
+  #result{margin-top:22px;display:none}
+  #result.show{display:block;animation:rise .45s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .verdict{border-radius:var(--radius);padding:22px;color:#fff;position:relative;overflow:hidden}
+  .verdict.safe{background:linear-gradient(135deg,#178a53,#1fb06c)}
+  .verdict.warn{background:linear-gradient(135deg,#c67c10,#e8a11e)}
+  .verdict.danger{background:linear-gradient(135deg,#c22f2f,#e04747)}
+  .v-top{display:flex;align-items:center;gap:15px}
+  .v-badge{width:56px;height:56px;flex:0 0 auto;background:rgba(255,255,255,.18);border-radius:14px;display:grid;place-items:center}
+  .v-badge svg{width:30px;height:30px}
+  .v-label{font-family:var(--disp);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;line-height:1.1}
+  .v-host{font-size:.9rem;opacity:.92;word-break:break-all;margin-top:2px}
+  .v-msg{margin:16px 0 4px;font-size:1.06rem;font-weight:500}
+  .meter{margin-top:16px}
+  .meter-track{height:9px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+  .meter-fill{height:100%;width:0;border-radius:999px;background:#fff;transition:width .8s cubic-bezier(.2,.7,.3,1)}
+  .meter-cap{display:flex;justify-content:space-between;font-size:.76rem;opacity:.9;margin-top:6px}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:6px 20px 20px}
+  .panel h3{font-family:var(--disp);font-size:1rem;font-weight:600;margin:20px 0 10px;color:var(--ink)}
+  .finding{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .finding:first-of-type{border-top:0}
+  .fdot{width:26px;height:26px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;margin-top:1px}
+  .fdot svg{width:15px;height:15px;color:#fff}
+  .fdot.danger{background:var(--danger)}.fdot.warn{background:var(--warn)}.fdot.good{background:var(--safe)}.fdot.info{background:var(--muted)}
+  .ftext .ft-title{font-weight:600;font-size:.95rem}
+  .ftext .ft-detail{font-size:.88rem;color:var(--ink-soft);margin-top:2px}
+
+  .advice{background:var(--accent-tint);border:1px solid #bfe4ea;border-radius:12px;padding:14px 16px;margin-top:18px;display:flex;gap:12px}
+  .advice svg{width:20px;height:20px;flex:0 0 auto;color:var(--accent-dark);margin-top:2px}
+  .advice .ft-title{font-weight:650;font-size:.95rem;color:var(--accent-dark)}
+  .advice p{margin:3px 0 0;font-size:.9rem;color:var(--ink-soft)}
+
+  /* ---------- footer ---------- */
+  footer{margin:34px 0 40px;text-align:center}
+  .notes{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.82rem;color:var(--muted);max-width:640px;margin:0 auto}
+  .notes b{color:var(--ink-soft)}
+  .foot-mark{margin-top:14px;font-family:var(--disp);font-weight:600;color:var(--ink);font-size:.9rem}
+  .foot-mark span{color:var(--muted);font-weight:400;font-family:var(--body)}
+
+  .btn.ghost{background:var(--surface);color:var(--accent-dark);border:1.5px solid var(--line)}
+  .btn.ghost:hover{background:var(--accent-tint);border-color:var(--accent)}
+  .btn.small{padding:10px 16px;font-size:.9rem}
+  .qr-row{margin-top:12px}
+  .linkbtn{background:none;border:0;padding:6px 2px;font:inherit;font-weight:600;font-size:.9rem;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .linkbtn svg{width:18px;height:18px}
+  .linkbtn:hover{text-decoration:underline}
+  .linkbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+  .qr{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:14px;background:#fbfcfe}
+  .qr[hidden],.qr-view[hidden]{display:none}
+  .qr-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .qr-actions .btn{flex:0 0 auto}
+  .qr-view{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#000;max-width:360px;aspect-ratio:1/1}
+  .qr-view video{width:100%;height:100%;object-fit:cover;display:block}
+  .qr-frame{position:absolute;inset:18%;border:3px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.3);pointer-events:none}
+  .qr-note{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+
+  .reportbox{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 20px;text-align:start}
+  .reportbox[hidden]{display:none}
+  .reportbox h2{font-family:var(--disp);font-size:1.15rem;margin:0 0 4px}
+  .reportbox .rp-sub{margin:0 0 14px;color:var(--ink-soft);font-size:.92rem}
+  .reportbox label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px}
+  .reportbox input[type=text],.reportbox select,.reportbox textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:.95rem;color:var(--ink);background:#fbfcfe}
+  .reportbox textarea{min-height:86px;resize:vertical}
+  .reportbox input:focus,.reportbox select:focus,.reportbox textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-tint)}
+  .reportbox .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+  .reportbox .rp-note{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+  .reportbox .rp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .reportbox .rp-actions .btn{flex:0 0 auto}
+  .rp-msg{margin-top:12px;font-size:.92rem;font-weight:600;min-height:1.2em}
+  .rp-msg.ok{color:var(--safe)}.rp-msg.err{color:var(--danger)}
+  .rp-open-row{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .foot-report{margin-top:12px}
+
+  .linksbox{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+  .linksbox[hidden],.histbox[hidden]{display:none}
+  .links-title{margin:0 0 8px;font-weight:600;font-size:.92rem}
+  .links-list,.hist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .links-list li{display:flex;align-items:center;gap:10px}
+  .links-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+  .hdot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:var(--muted)}
+  .hdot.safe{background:var(--safe)}.hdot.warn{background:var(--warn)}.hdot.danger{background:var(--danger)}
+  .histbox{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+  .hist-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:8px}
+  .hist-head h2{font-family:var(--disp);font-size:1.05rem;margin:0}
+  .hist-note{font-size:.8rem;color:var(--muted)}
+  .hist-item{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:none;border:0;padding:7px 4px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer;border-radius:8px}
+  .hist-item:hover{background:var(--accent-tint)}
+  .hist-item .hist-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hist-actions{display:flex;gap:16px;margin-top:8px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .foot-links{margin-top:12px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:center}
+  .foot-links a{color:var(--accent-dark);font-weight:600;font-size:.9rem;text-decoration:none}
+  .foot-links a:hover{text-decoration:underline}
+
+  .pvbox{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 18px;text-align:start}
+  .pvbox[hidden]{display:none}
+  .pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .pv-head h2{font-family:var(--disp);font-size:1.1rem;margin:0}
+  .pv-img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#f3f6f9}
+  .pv-cap{margin:10px 0 0;font-size:.82rem;color:var(--muted)}
+  .pv-msg{margin:0;font-size:.92rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+  .pv-msg.err{color:var(--danger);font-weight:600}
+  .pv-msg .spin{border-color:rgba(18,41,74,.2);border-top-color:var(--accent);margin:0}
+
+  .deep{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:.88rem;color:var(--muted)}
+  .deep .spin{border-color:rgba(18,41,74,.2);border-top-color:var(--accent);margin:0}
+
+  /* toast */
+  #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-size:.88rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+  #toast.show{opacity:1;transform:translate(-50%,-4px)}
+  .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* message check, score breakdown, share, community list */
+  .msgbox{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+  .msgbox[hidden],.recentbox[hidden]{display:none}
+  .msgbox.danger{border-color:var(--danger)}.msgbox.warn{border-color:var(--warn)}
+  .msgbox h2{font-family:var(--disp);font-size:1.05rem;margin:0 0 2px}
+  .msg-verdict{font-weight:700;font-size:.98rem;margin:0 0 6px}
+  .msgbox.danger .msg-verdict{color:var(--danger)}.msgbox.warn .msg-verdict{color:var(--warn)}.msgbox.safe .msg-verdict{color:var(--safe)}
+  .ft-extra{font-size:.82rem;color:var(--muted);margin-top:2px;word-break:break-all}
+  .msg-note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+  details.why{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+  details.why summary{cursor:pointer;font-weight:650;font-size:.92rem;color:var(--accent-dark)}
+  details.why ul{list-style:none;margin:8px 0 0;padding:0}
+  details.why li{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;padding:4px 0;border-bottom:1px dashed var(--line)}
+  details.why li b{white-space:nowrap}
+  details.why p{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+  .act-row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px;align-items:center}
+  .act-row a{color:var(--accent-dark);font-weight:600;font-size:.9rem}
+  .recentbox{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+  .recentbox h2{font-family:var(--disp);font-size:1.05rem;margin:0 0 2px}
+  .recentbox .hist-note{display:block;margin-bottom:8px}
+  .links-lbl{font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap}
+
+  /* dark mode follows the device setting */
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#e8eef7;--ink-soft:#bccadb;--canvas:#0d1624;--surface:#15233a;--line:#2a3b55;--muted:#93a4ba;--accent:#2aa9c3;--accent-dark:#6fd0e3;--accent-tint:#173446;--safe-tint:#12301f;--warn-tint:#3a2d12;--danger-tint:#3a1d22;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+    body{background:radial-gradient(1100px 500px at 82% -8%,#12303b 0%,rgba(18,48,59,0) 60%),radial-gradient(900px 480px at -5% 8%,#14233f 0%,rgba(20,35,63,0) 55%),var(--canvas)}
+    .input-shell,.qr,.linksbox,.reportbox input[type=text],.reportbox select,.reportbox textarea,.lang-search{background:#0f1b2e;color:var(--ink)}
+    .chip{background:var(--surface)}
+    .notes{background:rgba(21,35,58,.7)}
+    .advice{border-color:var(--line)}
+    .pv-img{background:#0f1b2e}
+    #toast{background:#e8eef7;color:#0d1624}
+    .lang-item.active{background:var(--accent);color:#06121f}
+    .lang-item.active small{color:#0d2a3a}
+    .brand img{background:#fff;border-radius:10px;padding:2px 10px;height:50px}
+    .linkbtn:focus-visible,.btn:focus-visible{outline-color:var(--accent-dark)}
+  }
+
+  @media (max-width:560px){
+    .btn{flex:1 1 100%}
+    .v-label{font-size:1.3rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+  .guide-card{display:block;margin:14px auto 0;max-width:640px;padding:13px 16px;border-radius:12px;background:var(--accent-tint);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;text-align:center}
+  .guide-card:hover{border-color:var(--accent)}
+  .guide-card[hidden]{display:none}
+  .foot-guides{margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="/logo.webp" alt="SafeLink — Trusted web checker" width="635" height="216"></div>
+    <div class="lang">
+      <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke-linecap="round"/></svg>
+        <span id="langLabel">Nepali</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lang-panel" id="langPanel" role="menu">
+        <input type="text" class="lang-search" id="langSearch" placeholder="भाषा खोज्नुहोस्…" data-en-ph="Search language…" data-i18n-ph aria-label="Search language">
+        <div class="lang-list" id="langList"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n data-en="Check if a link is safe before you click.">क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्।</h1>
+    <p class="sub" data-i18n data-en="Paste any link from an email or text message. SafeLink explains, in plain words, whether it looks safe. The first check starts in your browser; deeper checks run on our server.">इमेल वा मेसेजमा आएको जुनसुकै लिङ्क यहाँ टाँस्नुहोस्। SafeLink ले त्यो लिङ्क सुरक्षित देखिन्छ कि देखिँदैन भनेर सजिलो भाषामा बुझाउँछ। पहिलो जाँच तपाईंको ब्राउजरमा सुरु हुन्छ; थप गहिरो जाँच हाम्रो सर्भरमा चल्छ।</p>
+
+    <div class="checker">
+      <div class="field">
+        <label class="input-shell" for="url">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.1 0l3-3a5 5 0 00-7.1-7.1l-1.7 1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.1 0l-3 3a5 5 0 007.1 7.1l1.7-1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="यहाँ लिङ्क टाँस्नुहोस्, जस्तै https://example.com" data-en-ph="Paste a link here, e.g. https://example.com" data-i18n-ph>
+        </label>
+        <button class="btn" id="checkBtn" data-i18n data-en="Check link">लिङ्क जाँच्नुहोस्</button>
+      </div>
+      <div class="qr-row">
+        <button class="linkbtn" id="qrBtn" type="button" aria-expanded="false" aria-controls="qrPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg>
+          <span data-i18n data-en="Scan a QR code">QR कोड स्क्यान गर्नुहोस्</span>
+        </button>
+      </div>
+      <div class="qr" id="qrPanel" hidden>
+        <div class="qr-actions">
+          <button class="btn small" id="qrCam" type="button" data-i18n data-en="Use camera">क्यामेरा प्रयोग गर्नुहोस्</button>
+          <button class="btn small ghost" id="qrUpload" type="button" data-i18n data-en="Upload image">तस्बिर अपलोड गर्नुहोस्</button>
+          <button class="btn small ghost" id="qrClose" type="button" data-i18n data-en="Close">बन्द गर्नुहोस्</button>
+        </div>
+        <input type="file" id="qrFile" accept="image/*" hidden>
+        <div class="qr-view" id="qrView" hidden><video id="qrVideo" playsinline muted></video><div class="qr-frame"></div></div>
+        <p class="qr-note" data-i18n data-en="Scanning happens on your device. The picture is never uploaded.">स्क्यान तपाईंकै डिभाइसमा हुन्छ। तस्बिर कहिल्यै अपलोड गरिँदैन।</p>
+      </div>
+      <div class="examples">
+        <span class="lbl" data-i18n data-en="Try an example:">उदाहरण हेर्नुहोस्:</span>
+        <button class="chip" data-url="http://paypa1.com/login/verify-account" data-i18n data-en="Obvious scam">स्पष्ट ठगी</button>
+        <button class="chip" data-url="https://appleid.apple.com.account-verify.ru/signin?secure=1" data-i18n data-en="Sneaky lookalike">मिल्दोजुल्दो नक्कली साइट</button>
+        <button class="chip" data-url="https://en.wikipedia.org/wiki/Phishing" data-i18n data-en="Safe site">सुरक्षित साइट</button>
+      </div>
+      <div class="hint" id="hint" data-i18n></div>
+      <div class="msgbox" id="msgBox" hidden aria-live="polite"></div>
+      <div class="linksbox" id="linksBox" hidden>
+        <p class="links-title" id="linksTitle" data-i18n data-en="We found several links in your text. Choose one to check:">तपाईंको पाठमा धेरै लिङ्क फेला परे। जाँच्न एउटा छान्नुहोस्:</p>
+        <ul class="links-list" id="linksList"></ul>
+      </div>
+    </div>
+    <a class="guide-card" id="guideCard" href="/ne/sms-scam" lang="ne">📩 यो SMS ठगी हो? नेपाली गाइड पढ्नुहोस् →</a>
+  </section>
+
+  <section id="result" aria-live="polite"></section>
+
+  <section id="pvBox" class="pvbox" hidden aria-labelledby="pvTitle">
+    <div class="pv-head"><h2 id="pvTitle" data-i18n data-en="Safe preview">सुरक्षित पूर्वावलोकन</h2><button class="linkbtn" id="pvClose" type="button" data-i18n data-en="Close">बन्द गर्नुहोस्</button></div>
+    <div id="pvBody" aria-live="polite"></div>
+  </section>
+
+  <section id="reportBox" class="reportbox" hidden aria-labelledby="rpTitle">
+    <h2 id="rpTitle" data-i18n data-en="Report a scam">ठगी रिपोर्ट गर्नुहोस्</h2>
+    <p class="rp-sub" data-i18n data-en="Help protect others by reporting a suspicious link.">शङ्कास्पद लिङ्क रिपोर्ट गरेर अरूलाई जोगाउन मद्दत गर्नुहोस्।</p>
+    <form id="rpForm" novalidate>
+      <label for="rpUrl" data-i18n data-en="Link">लिङ्क</label>
+      <input type="text" id="rpUrl" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2048">
+      <label for="rpCat" data-i18n data-en="What kind of scam is it?">यो कस्तो ठगी हो?</label>
+      <select id="rpCat">
+        <option value="phishing" data-i18n data-en="Phishing (fake login page)">फिसिङ (नक्कली लगइन पृष्ठ)</option>
+        <option value="malware" data-i18n data-en="Malware or harmful download">म्यालवेयर वा हानिकारक डाउनलोड</option>
+        <option value="shopping" data-i18n data-en="Fake shop or shopping scam">नक्कली पसल वा किनमेल ठगी</option>
+        <option value="impersonation" data-i18n data-en="Pretends to be a company or person">कम्पनी वा व्यक्तिको नक्कल गर्छ</option>
+        <option value="qr" data-i18n data-en="Found in a QR code">QR कोडमा फेला परेको</option>
+        <option value="other" data-i18n data-en="Something else">अरू कुनै</option>
+      </select>
+      <label for="rpNote" data-i18n data-en="Details (optional)">विवरण (ऐच्छिक)</label>
+      <textarea id="rpNote" maxlength="500" data-i18n-ph placeholder="के भयो? कृपया व्यक्तिगत विवरण नराख्नुहोस्।" data-en-ph="What happened? Please don't include personal details."></textarea>
+      <div class="hp" aria-hidden="true"><label><span data-i18n data-en="Website">वेबसाइट</span> <input type="text" id="rpWebsite" tabindex="-1" autocomplete="off"></label></div>
+      <div id="rpTurnstile"></div>
+      <p class="rp-note" data-i18n data-en="We save the link (without anything after “?” or “#”), your category and note. Your IP address is never saved; only a one-way hash code (made with a secret key) is used to stop duplicate reports.">हामी लिङ्क (“?” वा “#” पछिको भाग बिना), तपाईंले छानेको प्रकार र टिपोट सेभ गर्छौं। तपाईंको IP ठेगाना कहिल्यै सेभ गरिँदैन; दोहोरिएका रिपोर्ट रोक्न गोप्य कुञ्जीले बनाइएको हाश (एकतर्फी) कोड मात्र प्रयोग हुन्छ।</p>
+      <div class="rp-actions">
+        <button class="btn small" type="submit" id="rpSend" data-i18n data-en="Send report">रिपोर्ट पठाउनुहोस्</button>
+        <button class="btn small ghost" type="button" id="rpCancel" data-i18n data-en="Close">बन्द गर्नुहोस्</button>
+      </div>
+      <div class="rp-msg" id="rpMsg" role="status" data-i18n></div>
+    </form>
+  </section>
+<section id="histBox" class="histbox" hidden aria-labelledby="histTitle">
+    <div class="hist-head"><h2 id="histTitle" data-i18n data-en="Recent checks">हालैका जाँचहरू</h2><span class="hist-note" data-i18n data-en="Saved only on this device.">यो डिभाइसमा मात्र राखिन्छ।</span></div>
+    <ul class="hist-list" id="histList"></ul>
+    <div class="hist-actions">
+      <button class="linkbtn" id="histClear" type="button" data-i18n data-en="Clear history">इतिहास मेटाउनुहोस्</button>
+      <button class="linkbtn" id="histToggle" type="button" data-i18n data-en="Stop saving">सेभ गर्न बन्द गर्नुहोस्</button>
+    </div>
+  </section>
+  <section id="recentBox" class="recentbox" hidden aria-labelledby="recentTitle">
+    <h2 id="recentTitle" data-i18n data-en="Recently reported by the community">समुदायले हालै रिपोर्ट गरेका साइट</h2>
+    <span class="hist-note" data-i18n data-en="Shown only when 3 or more different people reported the same site in the last 30 days. Always double-check before trusting a list.">पछिल्ला 30 दिनमा 3 वा बढी फरक व्यक्तिले एउटै साइट रिपोर्ट गरेको अवस्थामा मात्र देखाइन्छ। कुनै पनि सूचीमा भरोसा गर्नुअघि दोहोर्‍याएर जाँच्नुहोस्।</span>
+    <ul class="hist-list" id="recentList"></ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="notes">
+    <b data-i18n data-en="Your privacy:">तपाईंको गोपनीयता:</b> <span data-i18n data-en="SafeLink first checks the link's address and structure in your browser. For a deeper check, the link (without anything after “?” or “#”) is sent to our server, which also asks other security services (such as Google Safe Browsing and VirusTotal) about it. We don't store the links you check, but our host, Cloudflare, may log requests. See Privacy &amp; About for details.">SafeLink ले पहिले लिङ्कको ठेगाना र बनोट तपाईंकै ब्राउजरमा जाँच्छ। थप गहिरो जाँचका लागि लिङ्क (“?” वा “#” पछिको भाग बिना) हाम्रो सर्भरमा पठाइन्छ, जसले अन्य सुरक्षा सेवाहरू (जस्तै Google Safe Browsing र VirusTotal) लाई पनि सोध्छ। तपाईंले जाँचेका लिङ्क हामी भण्डारण गर्दैनौं, तर हाम्रो होस्ट Cloudflare ले अनुरोधहरूको लग राख्न सक्छ। विवरणका लागि “गोपनीयता र हाम्रो बारेमा” हेर्नुहोस्।</span>
+    <br><b data-i18n data-en="Good to know:">जान्न राम्रो:</b> <span data-i18n data-en="SafeLink reads the warning signs in the link itself, then (when online) follows redirects and checks the domain's age through a secure backend. No tool can guarantee a link is safe.">SafeLink ले पहिले लिङ्कमै लेखिएका खतराका सङ्केतहरू पढ्छ, त्यसपछि (अनलाइन हुँदा) सुरक्षित ब्याकएन्डमार्फत रिडाइरेक्टहरू पछ्याउँछ र डोमेनको उमेर जाँच्छ। कुनै पनि टूलले लिङ्क सुरक्षित छ भनी ग्यारेन्टी दिन सक्दैन।</span>
+  </div>
+  <div class="foot-links"><button class="linkbtn" type="button" id="footReport" data-i18n data-en="Report a scam">ठगी रिपोर्ट गर्नुहोस्</button><a href="/after-click.html" id="footAfter" data-i18n data-en="I already clicked a link">मैले लिङ्क क्लिक गरिसकेँ</a><a href="/privacy.html" id="footPrivacy" data-i18n data-en="Privacy &amp; About">गोपनीयता र हाम्रो बारेमा</a></div>
+  <div class="foot-links foot-guides"><a href="/ja/sms-scam" lang="ja">SMS詐欺の見分け方（やさしい日本語）</a><a href="/ne/sms-scam" lang="ne">यो SMS ठगी हो? (नेपाली गाइड)</a></div>
+  <div class="foot-mark">SafeLink <span data-i18n data-en="— Cybersecurity for everyone, not just experts.">— साइबर सुरक्षा सबैका लागि, विशेषज्ञका लागि मात्र होइन।</span></div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="/vendor/jsQR.min.js"></script>
+<script>
+/* =========================================================================
+   SafeLink — client-side link risk analysis + on-demand translation
+   ========================================================================= */
+
+/* ---------- known brands (their name being imitated is a red flag) ---------- */
+const BRANDS = ["paypal","google","apple","icloud","microsoft","office365","outlook","hotmail","amazon","facebook","instagram","whatsapp","netflix","linkedin","ebay","dropbox","adobe","steam","spotify","tiktok","snapchat","yahoo","gmail","twitter","telegram","discord","zoom","docusign","skype","onedrive","protonmail","github","gitlab","cloudflare","okta","shopify","stripe","airbnb","booking","uber","walmart","tesla","samsung","huawei","xiaomi","alibaba","aliexpress","temu","shein","venmo","cashapp","zelle","coinbase","binance","metamask","kraken","blockchain","trustwallet","opensea","ledger","dhl","fedex","ups","usps","royalmail","canadapost","auspost","irs","chase","wellsfargo","bankofamerica","citibank","hsbc","barclays","santander","revolut","monzo","wise","visa","mastercard","americanexpress","capitalone","hdfc","icici","rakuten","mercari","line","mufg","smbc","mizuho","jcb","aeon","paypay","docomo","softbank","kddi","resona","japanpost","yamato","sagawa","uniqlo","nintendo","playstation","sony","zozotown","sbi","esewa","khalti","fonepay","imepay","nabilbank","nicasia","globalime","everestbank","ncell","daraz","foodmandu","ntc","nepaltelecom","nibl","nmbbank","laxmibank","prabhubank","sanimabank","connectips","hamrobazar","sastodeal","pathao","nepalpolice"];
+
+/* ---------- abused TLDs & url shorteners ---------- */
+const RISKY_TLDS = ["zip","mov","tk","ml","ga","cf","gq","xyz","top","click","country","kim","work","link","rest","fit","loan","men","gdn","review","stream","download","racing","win","bid","date","faith","cricket","science","party"];
+const SHORTENERS = ["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd","buff.ly","rebrand.ly","cutt.ly","shorturl.at","rb.gy","t.ly","tiny.cc","bl.ink","soo.gd","s.id"];
+const ACTION_WORDS = ["login","log-in","signin","sign-in","verify","secure","account","update","confirm","banking","wallet","unlock","suspend","password","billing","payment","invoice","recover","support","alert"];
+/* real domains owned by big brands that legitimately contain the brand name */
+const BRAND_SAFE_DOMAINS = ["amazonaws.com","amazon-adsystem.com","microsoftonline.com","microsoftstore.com","windows.net","azurewebsites.net","googleapis.com","googleusercontent.com","googlevideo.com","googlesource.com","googlemail.com","googleadservices.com","googletagmanager.com","googlesyndication.com","google-analytics.com","gstatic.com","fbcdn.net","facebookmail.com","cdninstagram.com","whatsapp.net","cloudfront.net","paypalobjects.com","githubusercontent.com","myshopify.com","icloud-content.com","steampowered.com","rakuten-card.co.jp","rakuten-sec.co.jp","rakuten-bank.co.jp","smbc-card.com","mizuhobank.co.jp","mizuho-fg.co.jp","mizuho-sc.com","nttdocomo.co.jp","paypay-card.co.jp","paypay-bank.co.jp","resonabank.co.jp","kuronekoyamato.co.jp","sagawa-exp.co.jp",
+    // other real domains that contain a brand name
+    "live.com","office.com","axiata.com","nicasiabank.com","globalimebank.com"];
+/* a brand name on one of these endings (paypal.xyz) is almost never the real company */
+const BRAND_BAD_TLDS = [...RISKY_TLDS,"icu","buzz","cyou","sbs","cfd","vip","pw","cc","ws","cam","monster"];
+const BRAND_ODD_TLDS = ["info","biz","online","site","shop","store","live","club","space","website","tech"];
+/* words scammers glue onto a short brand name: appleid, paypay-login, line-support ... */
+/* brands that are also ordinary words: "bookings.com" or "blockchain.news" must not match */
+const COMMON_WORD_BRANDS = ["booking","ledger","blockchain","kraken","wise","steam"];
+const DECOR = ["id","ids","pay","login","signin","support","secure","security","care","mail","service","services","verify","account","accounts","app","online","card","bank","help","update","web","official","wallet","shop","store","jp","us","inc","team","center","confirm"];
+const MULTI_TLDS = ["co.uk","org.uk","gov.uk","ac.uk","co.jp","or.jp","ne.jp","com.au","net.au","org.au","co.nz","com.br","com.mx","co.in","co.kr","com.tr","com.sg","com.hk","com.tw","com.np","org.np","edu.np","gov.np","net.np","com.pk","com.bd","com.lk","co.id","co.th","com.my","com.ph","com.vn","com.ar","com.cn","co.za","com.ng","co.ke"];
+
+/* ---------- helpers ---------- */
+/* "skeleton": what a name looks like at a glance. Digits become the letters they imitate and
+   look-alike letter groups collapse (rn->m, vv->w, cl->d, i->l); dashes/dots are dropped.
+   paypa1, paypai, pay-pal, arnazon, g00gle all share a skeleton with the real brand. */
+function skeleton(s){
+  const digit={"0":"o","1":"l","|":"l","!":"l","$":"s","@":"a","3":"e","5":"s","7":"t","9":"g"};
+  return s.toLowerCase()
+    .replace(/[01|!$@3579]/g,c=>digit[c])
+    .replace(/rn/g,"m").replace(/vv/g,"w").replace(/cl/g,"d").replace(/i/g,"l")
+    .replace(/[^a-z]/g,"");
+}
+/* edit distance that also counts swapped neighbours (googel -> google) as one edit */
+function lev(a,b){
+  const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=0;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function getRegistrable(host){
+  const p=host.split(".");
+  if(p.length<=2)return {sld:p[0]||"",domain:host};
+  const last2=p.slice(-2).join("."), last3=p.slice(-3).join(".");
+  if(MULTI_TLDS.includes(last2))return {sld:p.slice(-3,-2)[0]||"",domain:last3};
+  return {sld:p.slice(-2,-1)[0]||"",domain:last2};
+}
+const isIP=h=>/^(\d{1,3}\.){3}\d{1,3}$/.test(h)||/^\[?[0-9a-f:]+\]?$/i.test(h)&&h.includes(":");
+
+/* ---------- the analyzer ---------- */
+function analyze(raw){
+  let input=raw.trim();
+  // No scheme typed: assume https (don't penalise the user for not typing "http://")
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(input) && !/^(javascript|data|vbscript|blob|mailto|tel):/i.test(input)) input="https://"+input;
+  let u;
+  try{ u=new URL(input); }catch(e){ return {error:true}; }
+
+  const scheme=u.protocol.replace(":","").toLowerCase();
+  const host=(u.hostname||"").toLowerCase();
+  const full=(u.hostname+u.pathname+u.search).toLowerCase();
+  const {sld,domain}=getRegistrable(host);
+  const F=[]; let score=0;
+  const add=(sev,title,detail,w)=>{F.push({sev,title,detail,w:w||0});score+=w||0;};
+
+  /* scheme */
+  if(scheme==="javascript"||scheme==="data"||scheme==="vbscript"||scheme==="blob"){
+    add("danger","This isn't a normal web link","It runs code or hides content instead of opening a real website. Never open it.",100);
+    return finalize(F,score,host||scheme+":…",input);
+  }
+  if(scheme==="https") add("good","Uses a secure connection (HTTPS)","Traffic to this site is encrypted. (Note: scammers can use HTTPS too, so this alone isn't proof of safety.)",0);
+  else if(scheme!=="http") add("warn","Not a normal web link","This link uses \u201c"+scheme+":\u201d instead of http/https. It may download a file or open another program, so only continue if you fully trust the sender.",30);
+  else add("warn","Not a secure connection","This link uses plain HTTP, so anything you type could be seen by others. Real sign-in pages almost always use HTTPS.",22);
+
+  /* raw IP */
+  if(isIP(host)) add("danger","The address is a raw number, not a name","Real companies use names like paypal.com, not bare IP addresses. This is a classic scam sign.",55);
+
+  /* @ trick */
+  if(u.username||u.password)
+    add("danger","Hidden destination (\u201c@\u201d trick)","The real address is hidden after an \u201c@\u201d symbol, a common way to disguise where a link actually goes.",55);
+
+  /* punycode / homograph */
+  if(host.includes("xn--")){
+    // Recover the typed (unicode) host: mixing Latin with another script, or Cyrillic/Greek, is the real homograph signal
+    const rawHost=input.replace(/^[a-z][a-z0-9+.-]*:\/\//i,"").split(/[\/?#]/)[0].split("@").pop().replace(/:\d*$/,"");
+    const nonAscii=/[^\x00-\x7F]/.test(rawHost);
+    const mixed=nonAscii&&/[a-z]/i.test(rawHost.replace(/\.[a-z]+$/i,""));
+    if(mixed||/[\u0400-\u04FF\u0370-\u03FF]/.test(rawHost))
+      add("danger","Disguised letters in the address","The address uses look-alike foreign letters to imitate a trusted name. This is a homograph attack.",55);
+    else
+      add("warn","International characters in the address","This address uses non-English letters. That's normal for sites in other languages, but check carefully that it's the site you expected.",30);
+  }
+  if(/[^\x00-\x7F]/.test(host))
+    add("danger","Unusual characters in the address","The web address contains non-standard characters that can be used to mimic a real site.",40);
+
+  /* typosquatting + brand misuse */
+  let brandFlagged=false;
+  const brandSafe=BRAND_SAFE_DOMAINS.includes(domain);
+  if(!brandSafe){
+    const bTld=domain.split(".").pop();
+    const sldSk=skeleton(sld);
+    if(BRANDS.includes(sld)){
+      // the brand's own name, but on a cheap ending: paypal.xyz, amazon.tk
+      const bad=BRAND_BAD_TLDS.includes(bTld), odd=BRAND_ODD_TLDS.includes(bTld);
+      if(bad||odd){
+        add(bad?"danger":"warn","Uses the name \u201c"+sld+"\u201d with a suspicious ending","\u201c"+sld+"\u201d is a real brand, but \u201c."+bTld+"\u201d is not where it normally lives. Scammers register the same name under cheap endings.",bad?60:40);
+        brandFlagged=true;
+      }
+    } else {
+      // 1) look-alike characters or odd punctuation (paypa1, g00gle, arnazon, pay-pal) or 2) a typo (googel, netfilx)
+      for(const b of BRANDS){
+        const sb=skeleton(b);
+        const lookalike=b.length>=4 && sldSk===sb;
+        let typo=false;
+        if(b.length>=6&&/^[a-z]+$/.test(b)){   // (brands with digits, e.g. office365, are not fuzzy-matched)
+          const d=lev(sldSk,sb);
+          // a letter added/removed at the very end usually makes another real word (strip/stripe, bookings/booking)
+          const endOnly=b.length<=7 && (sldSk===sb+sldSk.slice(-1)&&sldSk.length===sb.length+1 || sb===sldSk+sb.slice(-1)&&sb.length===sldSk.length+1);
+          typo=!endOnly&&(d===1||(d===2&&b.length>=9));
+        }
+        if(lookalike||typo){
+          add("danger","Looks like \u201c"+b+"\u201d but isn't","The address is a near-copy of "+b+" ("+u.hostname+"). Tiny spelling changes or look-alike characters like this are how fake sites trick people.",65);
+          brandFlagged=true; break;
+        }
+      }
+      // 3) the brand name used as bait: appleid-verify.com, secure-paypa1.com, appleid.apple.com.evil.ru
+      if(!brandFlagged){
+        const tokens=host.split(/[.\-]/);
+        for(const b of BRANDS){
+          const sb=skeleton(b);
+          const hit=(b.length>=6&&!COMMON_WORD_BRANDS.includes(b))
+            ? (host.includes(b)||sldSk.includes(sb))
+            // short names must be a whole word (or word + typical bait word), otherwise "timeline.com" would match "line"
+            : tokens.some(t=>t===b||(b.length>=4&&skeleton(t)===sb)||(t.startsWith(b)&&DECOR.includes(t.slice(b.length)))||(t.endsWith(b)&&DECOR.includes(t.slice(0,-b.length))));
+          if(hit){
+            add("danger","Uses the name \u201c"+b+"\u201d in the wrong place","\u201c"+b+"\u201d appears in the address, but the real owner of this link is \u201c"+domain+"\u201d \u2014 not "+b+". Scammers put trusted names in the front to look official.",60);
+            brandFlagged=true; break;
+          }
+        }
+      }
+    }
+  }
+
+  /* action words (scan the path too when the link is already suspicious) */
+  const scope=(brandFlagged||scheme==="http")?full:host;
+  const foundAction=[...new Set(ACTION_WORDS.filter(w=>scope.includes(w)))];
+  if(foundAction.length){
+    add("warn","Login or verification words in the link","Words like \u201c"+foundAction.slice(0,2).join("\u201d, \u201c")+"\u201d are often used to lure you into signing in or “verifying” on a fake page.",brandFlagged?10:20);
+  }
+
+  /* shortener */
+  if(SHORTENERS.includes(domain))
+    add("warn","Shortened link \u2014 destination hidden","This is a link-shortener, so you can't see where it really goes until you open it. Be careful with shortened links from strangers.",26);
+
+  /* risky tld */
+  const tld=domain.split(".").pop();
+  if(RISKY_TLDS.includes(tld))
+    add("warn","Uncommon web ending (.".concat(tld,")"),"The \u201c."+tld+"\u201d ending is cheap and heavily used by scam sites. It's not automatically bad, but it's worth extra caution.",18);
+
+  /* subdomain depth */
+  const labels=host.split(".").length;
+  if(labels>=5)
+    add("warn","Very long, layered address","This address is stacked with many parts, which is often used to bury a fake domain inside a trusted-looking name.",16);
+
+  /* hyphens */
+  const hyphens=(sld.match(/-/g)||[]).length;
+  if(hyphens>=3)
+    add("warn","Lots of dashes in the name","Real brand domains rarely use many hyphens. Several dashes can signal a hastily-made fake site.",12);
+
+  /* length */
+  if(input.length>90)
+    add("warn","Unusually long link","Very long links can hide their true destination in a wall of text.",10);
+
+  /* port */
+  if(u.port && !["","80","443"].includes(u.port))
+    add("warn","Connects on an unusual port (:".concat(u.port,")"),"Everyday websites use the standard ports. A custom port is uncommon for normal browsing.",14);
+
+  /* encoding */
+  const enc=(input.match(/%[0-9a-f]{2}/gi)||[]).length;
+  if(enc>=4)
+    add("warn","Heavily coded characters","The link is full of encoded characters (%..), which can be used to disguise its real destination.",12);
+
+  /* nested http in path */
+  if(/https?:\/\//i.test(u.pathname+u.search))
+    add("warn","Another web address hidden inside","There's a second link buried inside this one \u2014 a trick used to redirect you somewhere unexpected.",18);
+
+  /* no findings at all besides https/good */
+  if(!F.some(f=>f.sev==="warn"||f.sev==="danger"))
+    add("good","No warning signs in the address","The link's structure looks clean and ordinary.",0);
+
+  return finalize(F,score,u.hostname,input);
+}
+
+function finalize(F,score,host,url){
+  const hasDanger=F.some(f=>f.sev==="danger");
+  const raw=score;
+  score=Math.max(0,Math.min(100,score));
+  let verdict;
+  if(hasDanger||score>=60) verdict="danger";
+  else if(score>=22) verdict="warn";
+  else verdict="safe";
+  if(verdict==="safe"&&score<22&&!hasDanger) score=Math.min(score,15);
+  // order findings: danger, warn, good, info
+  const rank={danger:0,warn:1,good:2,info:3};
+  F.sort((a,b)=>rank[a.sev]-rank[b.sev]);
+  return {verdict,score,raw,findings:F,host,url};
+}
+
+/* ---------- find links inside a pasted message ---------- */
+const LINK_TLDS="com|net|org|info|biz|io|co|me|ly|gl|to|cc|ws|tv|app|dev|xyz|top|click|link|online|site|shop|store|live|vip|icu|buzz|work|tk|ml|ga|cf|gq|ru|cn|jp|np|in|uk|de|fr|us|ca|au|kr|sg|hk|tw|id|vn|th|ph|my|bd|pk|lk|br|mx|tr|es|it|nl|pl|ua|za|ng|ke|asia|club|space|website|tech|cloud|zip|mov|cam|rest|fit|loan|men|win|bid|date|stream|review|download|racing|party|science|country|kim|faith|cricket|gdn";
+const LINK_CHARS="[\\w\\-.~:/?#@!$&*+,;=%\\[\\]()\\u00C0-\\u024F\\u0370-\\u03FF\\u0400-\\u04FF]";
+function extractLinks(text){
+  const out=[], seen=new Set();
+  const add=raw=>{
+    let s=raw;                                        // trim punctuation that belongs to the sentence, not the link
+    for(;;){
+      const c=s.slice(-1);
+      if(c&&".,;:!?]}>".includes(c)) s=s.slice(0,-1);
+      else if(c===")"&&(s.match(/\(/g)||[]).length<(s.match(/\)/g)||[]).length) s=s.slice(0,-1);   // keep the ")" of alert(1) or /wiki/Foo_(bar)
+      else break;
+    }
+    if(s.length<4) return;
+    const k=s.toLowerCase(); if(seen.has(k)||out.length>=20) return;
+    seen.add(k); out.push(s);
+  };
+  let rest=String(text||"").slice(0,5000);
+  // 1) links with a scheme, "www." links, and dangerous pseudo-links such as javascript:
+  const re1=new RegExp("(?:(?:https?|ftp)://|www\\.|(?:javascript|vbscript|data):)"+LINK_CHARS+"+","gi");
+  rest=rest.replace(re1,m=>{add(m);return " ";});
+  // 2) bare domains (paypal.com/login) – only for well-known endings, and never e-mail addresses
+  const re2=new RegExp("(^|[^\\w@./-])((?:[a-z0-9-]+\\.)+(?:"+LINK_TLDS+")(?![a-z0-9-])(?::\\d+)?(?:[/?#]"+LINK_CHARS+"*)?)","gi");
+  rest.replace(re2,(m,pre,link)=>{add(link);return m;});
+  return out;
+}
+
+/* ---------- scam wording inside a pasted message (runs only in the browser) ---------- */
+const FREE_MAIL=["gmail.com","yahoo.com","yahoo.co.jp","outlook.com","hotmail.com","live.com","icloud.com","proton.me","protonmail.com","aol.com","mail.com","gmx.com","yandex.com","ymail.com"];
+const MSG_SKIP_BRANDS=[...COMMON_WORD_BRANDS,"chase","target","line","visa","wise"];
+const MSG_RULES=[
+ {id:"otp",sev:"danger",w:35,title:"Asks for a code or PIN",detail:"Real companies never ask you to send, read out or reply with a one-time code (OTP) or PIN. Scammers use it to take over your account or your money.",
+  test:t=>/(otp|one[- ]?time (pass(word|code)|code)|verification code|security code|\bpin\b|cvv|ワンタイム|認証コード|暗証番号|ओटीपी|पिन)/i.test(t)&&/(send|share|give|reply|tell|read|forward|enter|provide|confirm|submit|入力|教えて|送って|知らせ|पठाउ|बताउ|दिनुहोस्|हाल्नुहोस्)/i.test(t)},
+ {id:"prize",sev:"danger",w:30,title:"Promises a prize or free money",detail:"Messages that say you won something you never entered are almost always scams. They want your details or a small “fee” first.",
+  test:t=>/(congratulations|you (have )?won|winner|lottery|jackpot|free (gift|iphone|money)|claim your (prize|reward|gift)|当選|おめでとうございます|キャンペーン当選|बधाई|लोटरी|इनाम|जित्नुभयो)/i.test(t)},
+ {id:"remote",sev:"danger",w:30,title:"Asks you to install an app or share your screen",detail:"Scammers ask you to install a “support” app (or an unknown APK file) to take control of your phone or see your banking.",
+  test:t=>/(anydesk|teamviewer|\bapk\b|install (this |the |our )?app|download (this |the |our )?app|アプリ(を)?(インストール|ダウンロード)|एप (इन्स्टल|डाउनलोड)|एप्लिकेसन (इन्स्टल|डाउनलोड))/i.test(t)},
+ {id:"fee",sev:"warn",w:25,title:"Asks for a fee, gift cards or crypto",detail:"A “processing” or “customs” fee, gift-card codes or cryptocurrency is a classic way to be paid by a scam victim and can't be taken back.",
+  test:t=>/(processing fee|handling fee|customs fee|release fee|delivery fee|advance payment|gift ?cards?|bitcoin|crypto(currency)?|western union|手数料|ギフトカード|ビットコイン|कस्टम शुल्क|प्रोसेसिङ शुल्क|शुल्क तिर)/i.test(t)},
+ {id:"threat",sev:"warn",w:20,title:"Threatens to block or close your account",detail:"Scammers say your account will be blocked or that there was “unusual activity” so you panic and act before thinking.",
+  test:t=>/(suspend|blocked|locked|deactivat|disabled|will be closed|restricted|unusual activity|unauthori[sz]ed|停止|凍結|ロック|制限|不正(な)?(アクセス|ログイン)|अवरुद्ध|बन्द हुने|निलम्बन|ब्लक)/i.test(t)},
+ {id:"kyc",sev:"warn",w:18,title:"Asks you to verify or update your details",detail:"Real banks and wallets rarely ask you to “verify” or “update KYC” through a link in a text message. Open the official app yourself instead.",
+  test:t=>/(\bkyc\b|update your (account|details|information)|verify your (account|identity|details)|confirm your (account|identity|details)|本人確認|情報(の)?更新|केवाईसी|खाता (अपडेट|प्रमाणित))/i.test(t)},
+ {id:"urgent",sev:"warn",w:15,title:"Pressures you to act fast",detail:"Urgent deadlines are used to stop you from thinking or asking someone you trust.",
+  test:t=>/(urgent|immediately|within \d+ ?(hours?|hrs?|minutes?|mins?)|expires? (today|soon|in)|last chance|final notice|act now|today only|right away|至急|直ちに|すぐに|本日中|期限|तुरुन्त|अविलम्ब|छिटो|आजै)/i.test(t)},
+ {id:"authority",sev:"warn",w:15,title:"Claims to be police, a court or tax office",detail:"Scammers pretend to be an authority and threaten arrest or fines. Real authorities do not demand money or codes by message.",
+  test:t=>/(police|court order|arrest|warrant|legal action|tax office|\birs\b|customs office|警察|逮捕|裁判所|税務署|प्रहरी|पक्राउ|अदालत)/i.test(t)}
+];
+function scanMessage(text){
+  const t=String(text||"").slice(0,5000);
+  const S=[]; let score=0;
+  const add=(sev,title,detail,w,extra)=>{S.push({sev,title,detail,extra:extra||"",w});score+=w;};
+  // a sentence such as "Do not share this code" is advice, not a request
+  const positive=t.split(/[.!?。\n]+/).filter(s=>!/(do not|don't|dont|never|ない|ません|नदिनु|नबताउ|नगर्नु|नपठाउ)/i.test(s)).join(". ");
+  for(const r of MSG_RULES) if(r.test(r.id==="otp"?positive:t)) add(r.sev,r.title,r.detail,r.w);
+
+  const links=extractLinks(t).slice(0,10);
+  const analysed=links.map(l=>({l,r:analyze(l)})).filter(x=>!x.r.error);
+  if(analysed.length&&/(parcel|package|delivery|shipment|courier|redelivery|再配達|不在|荷物|पार्सल)/i.test(t))
+    add("warn","Parcel message with a link","“Your parcel couldn't be delivered” texts with a link are a very common scam. Check the courier's official app or site instead.",10);
+  const bad=analysed.find(x=>x.r.verdict==="danger"), odd=analysed.find(x=>x.r.verdict==="warn");
+  if(bad) add("danger","A link in this message looks dangerous","One of the links in the text shows strong signs of a fake site. Check it below before doing anything.",40,bad.r.host);
+  else if(odd) add("warn","A link in this message looks suspicious","One of the links in the text has warning signs. Check it below.",15,odd.r.host);
+  // it names a company, but no link goes to that company
+  if(analysed.length){
+    const hosts=analysed.map(x=>x.r.host.toLowerCase());
+    const named=BRANDS.find(b=>b.length>=5&&!MSG_SKIP_BRANDS.includes(b)&&new RegExp("(^|[^a-z0-9])"+b+"([^a-z0-9]|$)","i").test(t));
+    if(named&&!hosts.some(h=>h.includes(named)||BRAND_SAFE_DOMAINS.some(d=>h===d||h.endsWith("."+d))&&h.includes(named)))
+      add("warn","Names a company, but the link goes somewhere else","The message mentions “"+named+"”, yet none of its links lead to that company's own website.",20,hosts.slice(0,3).join(", "));
+  }
+
+  // sender address(es)
+  const seen=new Set(); const em=/[a-z0-9._%+\-]+@([a-z0-9\-]+(?:\.[a-z0-9\-]+)+)/gi; let m;
+  const emails=[];
+  while((m=em.exec(t))&&emails.length<3){
+    if(t.slice(Math.max(0,m.index-12),m.index).includes("://")) continue;
+    const dom=m[1].toLowerCase(); if(seen.has(dom)) continue; seen.add(dom); emails.push({addr:m[0],dom});
+  }
+  for(const e of emails){
+    const free=FREE_MAIL.includes(e.dom);
+    const r=free?null:analyze(e.dom);
+    if(r&&!r.error&&r.verdict==="danger") add("danger","The sender's email address looks fake","The address imitates a trusted name. Don't reply, and don't click anything in the message.",40,e.addr);
+    else if(r&&!r.error&&r.verdict==="warn") add("warn","The sender's email address looks odd","The address has warning signs. Check who it really is before replying.",20,e.addr);
+    const nm=new RegExp("([^<>\\n]{2,40}?)\\s*<\\s*"+e.addr.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*>","i").exec(t);
+    const name=(nm?nm[1]:"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const nb=name&&BRANDS.find(b=>b.length>=4&&!MSG_SKIP_BRANDS.includes(b)&&name.includes(b));
+    const official=/(support|security|service|official|helpdesk|billing|noreply|team)/.test(name);
+    if(nb&&!e.dom.includes(nb)&&!BRAND_SAFE_DOMAINS.some(d=>e.dom===d||e.dom.endsWith("."+d)))
+      add("warn","The sender's name and address don't match","The name says “"+nb+"” but the address belongs to another site. Anyone can type any display name.",30,e.addr);
+    else if(free&&(nb||official))
+      add("warn","An official-sounding sender uses a free email address","Real companies write from their own domain, not from a free address like Gmail or Yahoo.",25,e.addr);
+  }
+  const hasDanger=S.some(s=>s.sev==="danger");
+  const verdict=hasDanger||score>=40?"danger":score>=15?"warn":"safe";
+  S.sort((a,b)=>({danger:0,warn:1}[a.sev]-({danger:0,warn:1}[b.sev])));
+  return {verdict,score:Math.min(100,score),signals:S,links,emails};
+}
+
+/* ---------- rendering ---------- */
+const ICONS={
+  safe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l10 18H2L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.5" stroke-linecap="round"/></svg>',
+  danger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6" stroke-linecap="round"/></svg>',
+  good:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5" stroke-linecap="round"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0012 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const LABELS={safe:"Looks safe",warn:"Be careful",danger:"Likely dangerous"};
+const HEADMSG={
+  safe:"We didn't find warning signs in this link's address. It still pays to be sure it's a site you meant to visit.",
+  warn:"This link has some suspicious traits. Don't enter passwords or payment details unless you're certain it's genuine.",
+  danger:"This link shows strong signs of a scam or fake site. We recommend you do not open it."
+};
+const ADVICE={
+  safe:{t:"What to do",p:"If you were expecting this link, it's reasonable to proceed. When in doubt, type the company's address yourself instead of clicking."},
+  warn:{t:"What to do",p:"Go to the company's official site directly rather than through this link, and never enter your login or card details on a page you reached this way."},
+  danger:{t:"What to do",p:"Don't click or enter any information. Delete the message, and if it claims to be your bank or a company, contact them using a number or app you already trust."}
+};
+
+let lastResult=null;
+function render(r,keepHint){
+  const box=document.getElementById("result");
+  if(r.error){
+    box.className="";box.classList.remove("show");
+    setHint("That doesn't look like a valid link. Try something like https://example.com");
+    reapplyLang();return;
+  }
+  if(!keepHint) setHint("");
+  const pct = r.verdict==="safe" ? Math.max(6,r.score) : r.score;
+  let html='';
+  html+='<div class="verdict '+r.verdict+'">';
+  html+='<div class="v-top"><div class="v-badge">'+ICONS[r.verdict]+'</div><div>';
+  html+='<div class="v-label" data-i18n>'+LABELS[r.verdict]+'</div>';
+  html+='<div class="v-host">'+escapeHtml(r.host)+'</div></div></div>';
+  html+='<div class="v-msg" data-i18n>'+HEADMSG[r.verdict]+'</div>';
+  html+='<div class="meter"><div class="meter-track"><div class="meter-fill" id="mf"></div></div>';
+  html+='<div class="meter-cap"><span data-i18n>Lower risk</span><span data-i18n>Higher risk</span></div></div>';
+  html+='</div>';
+
+  html+='<div class="panel"><h3 data-i18n>What we found</h3>';
+  if(r.pending) html+='<div class="deep"><span class="spin"></span><span data-i18n>Running deeper checks (redirects, domain age)\u2026</span></div>';
+  for(const f of r.findings){
+    html+='<div class="finding"><div class="fdot '+f.sev+'">'+ICONS[f.sev]+'</div>';
+    html+='<div class="ftext"><div class="ft-title" data-i18n>'+escapeHtml(f.title)+'</div>';
+    html+='<div class="ft-detail" data-i18n>'+escapeHtml(f.detail)+'</div></div></div>';
+  }
+  const a=ADVICE[r.verdict];
+  html+='<div class="advice">'+ICONS.bulb+'<div><div class="ft-title" data-i18n>'+a.t+'</div><p data-i18n>'+a.p+'</p></div></div>';
+  const pts=r.findings.filter(f=>f.w>0);
+  if(pts.length){
+    html+='<details class="why"><summary data-i18n>Why this score?</summary><ul>';
+    for(const f of pts) html+='<li><span data-i18n>'+escapeHtml(f.title)+'</span><b>+'+f.w+'</b></li>';
+    html+='<li><span data-i18n>Total (maximum 100)</span><b>'+Math.min(100,r.raw)+'</b></li></ul>';
+    html+='<p data-i18n>Any single “danger” finding makes the result “Likely dangerous”, whatever the total.</p></details>';
+  }
+  if(/^https?:\/\//i.test(r.url)) html+='<div class="rp-open-row"><button class="linkbtn" type="button" data-preview="1"><span data-i18n>Show a safe preview</span></button></div>';
+  html+='<div class="act-row"><button class="linkbtn" type="button" data-report="1"><span data-i18n>Report this link as a scam</span></button>';
+  html+='<button class="linkbtn" type="button" data-share="1"><span data-i18n>Share this result</span></button>';
+  if(r.verdict!=="safe") html+='<a href="/after-click.html" class="after-link" data-i18n>I already clicked it. What do I do?</a>';
+  html+='</div></div>';
+
+  lastResult=r;
+  box.innerHTML=html;
+  box.classList.add("show");
+  histRecord(r);
+  requestAnimationFrame(()=>{const mf=document.getElementById("mf");if(mf)mf.style.width=pct+"%";});
+  reapplyLang();
+  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+function setHint(msg){const h=document.getElementById("hint");h.dataset.en=msg;h.textContent=msg;}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- events ---------- */
+function runCheck(keepMsg){
+  const v=document.getElementById("url").value;
+  if(!v.trim()){setHint("Please paste a link first.");reapplyLang();return;}
+  hideLinks(); hidePreview();
+  if(keepMsg!==true) hideMsg();
+  const vt=v.trim();
+  const isEmail=/^[^\s@\/]+@[^\s@\/]+\.[a-z]{2,}$/i.test(vt);
+  if(isEmail||/\s/.test(vt)){                  // a whole message (or a sender address) was pasted
+    const msg=scanMessage(vt), links=isEmail?[]:extractLinks(vt);
+    if(msg.signals.length) showMsg(msg);
+    if(links.length===0){
+      if(!msg.signals.length){ setHint(isEmail?"No warning signs found in this sender address.":"We couldn't find a web link in that text."); reapplyLang(); }
+      else {setHint(""); reapplyLang();}
+      return;
+    }
+    if(links.length>1||msg.signals.length){ setHint(""); showLinks(links); return; }
+    document.getElementById("url").value=links[0]; runCheck(); return;
+  }
+  const my=++checkSeq;
+  const r=analyze(v);
+  // the deeper server-side check only runs when served over http(s) (not from a local file) and the link is a web link
+  if(!r.error && /^https?:\/\//i.test(r.url) && /^https?:$/.test(location.protocol)) r.pending=true;
+  render(r);
+  if(r.pending) enrich(r,v,my);
+}
+
+/* ---------- deeper check via the Cloudflare Worker (/api/check) ---------- */
+let checkSeq=0;
+async function enrich(r,input,my){
+  let s=null, limited=false, daily=false;
+  try{
+    const res=await fetch("/api/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:input.replace(/[?#].*$/,"")}),signal:AbortSignal.timeout(15000)});
+    if(res.ok) s=await res.json(); else if(res.status===429){ limited=true; daily=((await res.json().catch(()=>({}))).error==="daily limit"); }
+  }catch(_){}
+  if(my!==checkSeq) return;                       // a newer check replaced this one
+  delete r.pending;
+  if(!s){
+    if(limited){
+      const F=r.findings.concat([{sev:"info",title:"Deeper check paused",detail:daily?"You've reached today's limit for deeper checks. Please try again tomorrow.":"You've checked many links in a short time. Please wait a minute to run the deeper check again."}]);
+      render(finalize(F,r.raw,r.host,r.url),true);
+    } else render(r,true);
+    return;
+  }                    // backend unavailable: keep the local result
+
+  const F=r.findings.slice(); let extra=0;
+  const add=(sev,title,detail,w)=>{F.push({sev,title,detail,w:w||0});extra+=w||0;};
+
+  if(s.safeBrowsing&&s.safeBrowsing.threats&&s.safeBrowsing.threats.length)
+    add("danger","Reported as dangerous by Google Safe Browsing","This link is on a known list of scam, malware or harmful sites. Do not open it.",90);
+
+  if(s.virusTotal&&s.virusTotal.checked){
+    const m=s.virusTotal.malicious, flags=m+s.virusTotal.suspicious;
+    if(m>=3) add("danger","Flagged as dangerous by security vendors",m+" security vendors on VirusTotal flag this link as malicious or phishing.",70);
+    else if(m>=1||flags>=2) add("warn","Flagged by a few security vendors",flags+" security vendor"+(flags===1?"":"s")+" on VirusTotal flagged this link. It may be a false alarm, so be careful.",25);
+  }
+
+  if(s.reports&&s.reports.count>0){
+    const n=s.reports.count;
+    add(n>=3?"warn":"info","Reported by other users",n+" "+(n===1?"person has":"people have")+" reported this site as suspicious on SafeLink.",n>=3?20:0);
+  }
+
+  if(s.tls&&s.tls.problem){
+    add("warn","Security certificate problem","This site's secure (HTTPS) connection could not be set up safely. Its certificate may be expired, self-signed or issued for a different website, so don't enter any information.",30);
+  } else if(s.cert&&!F.some(f=>f.sev==="danger")){
+    const c=s.cert, until=String(c.notAfter).slice(0,10);
+    add("good","Valid security certificate","Issued by "+c.issuer+" and valid until "+until+". A valid certificate only means the connection is encrypted, not that the site is trustworthy.",0);
+    if(c.daysLeft<=7) add("info","Security certificate expires soon","This site's certificate expires on "+until+".",0);
+  }
+
+  if(s.domain&&typeof s.domain.ageDays==="number"){
+    const d=s.domain.ageDays, yrs=Math.floor(d/365);
+    if(d<7) add("danger","Brand-new website","This site's domain was registered only "+d+" day"+(d===1?"":"s")+" ago. Scammers often use freshly made domains.",45);
+    else if(d<30) add("warn","Very recently created website","This site's domain was registered only "+d+" days ago. Be extra careful before entering any details.",28);
+    else if(yrs>=1&&!F.some(f=>f.sev==="danger")) add("good","Long-established website","This domain was registered about "+yrs+" year"+(yrs===1?"":"s")+" ago. (Age alone doesn't prove it's safe.)",0);
+  }
+
+  if(s.redirected){
+    const n=s.chain.length-1;
+    const sameSite=getRegistrable(s.finalHost.toLowerCase()).domain===getRegistrable(r.host.toLowerCase()).domain;
+    const isShort=SHORTENERS.includes(getRegistrable(r.host.toLowerCase()).domain);
+    if(isShort){
+      // a shortener's whole job is to redirect: we now know the real destination, so drop the "hidden" warning
+      const i=F.findIndex(f=>f.title==="Shortened link \u2014 destination hidden");
+      if(i>=0){F.splice(i,1);extra-=26;}
+      add("info","Short link opened for you","This short link leads to \u201c"+s.finalHost+"\u201d. Judge the link by that real destination.",0);
+    } else if(!sameSite) add("warn","Redirects to a different website","After "+n+" redirect"+(n===1?"":"s")+", this link actually lands on \u201c"+s.finalHost+"\u201d. Make sure that's where you expect to go.",22);
+    const fr=analyze(s.finalUrl);
+    if(!sameSite&&!fr.error&&fr.verdict!=="safe"){
+      const top=fr.findings.find(f=>f.sev==="danger"||f.sev==="warn");
+      add(fr.verdict==="danger"?"danger":"warn","The final destination looks suspicious","The link ends up at \u201c"+fr.host+"\u201d, which shows: "+(top?top.title:"warning signs")+".",fr.verdict==="danger"?60:25);
+    }
+  }
+  if(s.tooManyRedirects) add("warn","Too many redirects","This link bounces through a long chain of redirects, a common way to hide the real destination.",20);
+  if(s.reachError==="could not reach the site") add("info","We couldn't reach this site","It may be offline or already taken down. Scam sites are often short-lived.",5);
+
+  render(finalize(F,r.raw+extra,r.host,r.url),true);
+}
+document.getElementById("checkBtn").addEventListener("click",runCheck);
+document.getElementById("url").addEventListener("keydown",e=>{if(e.key==="Enter")runCheck();});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  document.getElementById("url").value=c.dataset.url;runCheck();
+}));
+
+/* =========================================================================
+   TRANSLATION
+   ========================================================================= */
+const LANGS=[
+ ["en","English","English"],["es","Spanish","Espa\u00f1ol"],["fr","French","Fran\u00e7ais"],["de","German","Deutsch"],
+ ["pt","Portuguese","Portugu\u00eas"],["it","Italian","Italiano"],["nl","Dutch","Nederlands"],["ru","Russian","\u0420\u0443\u0441\u0441\u043a\u0438\u0439"],
+ ["uk","Ukrainian","\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"],["pl","Polish","Polski"],["ro","Romanian","Rom\u00e2n\u0103"],["cs","Czech","\u010ce\u0161tina"],
+ ["sv","Swedish","Svenska"],["no","Norwegian","Norsk"],["da","Danish","Dansk"],["fi","Finnish","Suomi"],
+ ["el","Greek","\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"],["hu","Hungarian","Magyar"],["tr","Turkish","T\u00fcrk\u00e7e"],
+ ["ar","Arabic","\u0627\u0644\u0639\u0631\u0628\u064a\u0629"],["he","Hebrew","\u05e2\u05d1\u05e8\u05d9\u05ea"],["fa","Persian","\u0641\u0627\u0631\u0633\u06cc"],["ur","Urdu","\u0627\u0631\u062f\u0648"],
+ ["hi","Hindi","\u0939\u093f\u0928\u094d\u0926\u0940"],["bn","Bengali","\u09ac\u09be\u0982\u09b2\u09be"],["pa","Punjabi","\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40"],["ta","Tamil","\u0ba4\u0bae\u0bbf\u0bb4\u0bcd"],
+ ["te","Telugu","\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41"],["mr","Marathi","\u092e\u0930\u093e\u0920\u0940"],["gu","Gujarati","\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0"],["kn","Kannada","\u0c95\u0ca8\u0ccd\u0ca8\u0ca1"],
+ ["ne","Nepali","\u0928\u0947\u092a\u093e\u0932\u0940"],["si","Sinhala","\u0dc3\u0dd2\u0d82\u0dc4\u0dbd"],["ml","Malayalam","\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02"],
+ ["zh-CN","Chinese (Simplified)","\u7b80\u4f53\u4e2d\u6587"],["zh-TW","Chinese (Traditional)","\u7e41\u9ad4\u4e2d\u6587"],["ja","Japanese","\u65e5\u672c\u8a9e"],["ko","Korean","\ud55c\uad6d\uc5b4"],
+ ["th","Thai","\u0e44\u0e17\u0e22"],["vi","Vietnamese","Ti\u1ebfng Vi\u1ec7t"],["id","Indonesian","Indonesia"],["ms","Malay","Melayu"],
+ ["fil","Filipino","Filipino"],["my","Burmese","\u1019\u103c\u1014\u103a\u1019\u102c"],["km","Khmer","\u1781\u17d2\u1798\u17c2\u179a"],["lo","Lao","\u0ea5\u0eb2\u0ea7"],
+ ["sw","Swahili","Kiswahili"],["am","Amharic","\u12a0\u121b\u122d\u129b"],["yo","Yoruba","Yor\u00f9b\u00e1"],["ha","Hausa","Hausa"],["ig","Igbo","Igbo"],["zu","Zulu","isiZulu"],
+ ["af","Afrikaans","Afrikaans"],["sq","Albanian","Shqip"],["hy","Armenian","\u0540\u0561\u0575\u0565\u0580\u0565\u0576"],["az","Azerbaijani","Az\u0259rbaycan"],
+ ["eu","Basque","Euskara"],["be","Belarusian","\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u043a\u0430\u044f"],["bg","Bulgarian","\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438"],["ca","Catalan","Catal\u00e0"],
+ ["hr","Croatian","Hrvatski"],["et","Estonian","Eesti"],["gl","Galician","Galego"],["ka","Georgian","\u10e5\u10d0\u10e0\u10d7\u10e3\u10da\u10d8"],
+ ["is","Icelandic","\u00cdslenska"],["ga","Irish","Gaeilge"],["kk","Kazakh","\u049a\u0430\u0437\u0430\u049b"],["lv","Latvian","Latvie\u0161u"],
+ ["lt","Lithuanian","Lietuvi\u0173"],["mk","Macedonian","\u041c\u0430\u043a\u0435\u0434\u043e\u043d\u0441\u043a\u0438"],["mn","Mongolian","\u041c\u043e\u043d\u0433\u043e\u043b"],["sr","Serbian","\u0421\u0440\u043f\u0441\u043a\u0438"],
+ ["sk","Slovak","Sloven\u010dina"],["sl","Slovenian","Sloven\u0161\u010dina"],["uz","Uzbek","O\u02bbzbek"],["cy","Welsh","Cymraeg"],
+ ["ht","Haitian Creole","Krey\u00f2l"],["la","Latin","Latina"],["eo","Esperanto","Esperanto"],["so","Somali","Soomaali"],["ps","Pashto","\u067e\u069a\u062a\u0648"],["sd","Sindhi","\u0633\u0646\u068c\u064a"]
+];
+const RTL=new Set(["ar","he","fa","ur","ps","sd"]);
+/* ---------- built-in Nepali (offline, hand-written) ---------- */
+const NE_BUILTIN = {
+ "Check if a link is safe before you click.": "क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्।",
+ "Paste any link from an email or text message. SafeLink explains, in plain words, whether it looks safe. The first check starts in your browser; deeper checks run on our server.": "इमेल वा मेसेजमा आएको जुनसुकै लिङ्क यहाँ टाँस्नुहोस्। SafeLink ले त्यो लिङ्क सुरक्षित देखिन्छ कि देखिँदैन भनेर सजिलो भाषामा बुझाउँछ। पहिलो जाँच तपाईंको ब्राउजरमा सुरु हुन्छ; थप गहिरो जाँच हाम्रो सर्भरमा चल्छ।",
+ "Check link": "लिङ्क जाँच्नुहोस्",
+ "Try an example:": "उदाहरण हेर्नुहोस्:",
+ "Obvious scam": "स्पष्ट ठगी",
+ "Sneaky lookalike": "मिल्दोजुल्दो नक्कली साइट",
+ "Safe site": "सुरक्षित साइट",
+ "Your privacy:": "तपाईंको गोपनीयता:",
+ "SafeLink first checks the link's address and structure in your browser. For a deeper check, the link (without anything after “?” or “#”) is sent to our server, which also asks other security services (such as Google Safe Browsing and VirusTotal) about it. We don't store the links you check, but our host, Cloudflare, may log requests. See Privacy & About for details.": "SafeLink ले पहिले लिङ्कको ठेगाना र बनोट तपाईंकै ब्राउजरमा जाँच्छ। थप गहिरो जाँचका लागि लिङ्क (“?” वा “#” पछिको भाग बिना) हाम्रो सर्भरमा पठाइन्छ, जसले अन्य सुरक्षा सेवाहरू (जस्तै Google Safe Browsing र VirusTotal) लाई पनि सोध्छ। तपाईंले जाँचेका लिङ्क हामी भण्डारण गर्दैनौं, तर हाम्रो होस्ट Cloudflare ले अनुरोधहरूको लग राख्न सक्छ। विवरणका लागि “गोपनीयता र हाम्रो बारेमा” हेर्नुहोस्।",
+ "Good to know:": "जान्न राम्रो:",
+ "SafeLink reads the warning signs in the link itself, then (when online) follows redirects and checks the domain's age through a secure backend. No tool can guarantee a link is safe.": "SafeLink ले पहिले लिङ्कमै लेखिएका खतराका सङ्केतहरू पढ्छ, त्यसपछि (अनलाइन हुँदा) सुरक्षित ब्याकएन्डमार्फत रिडाइरेक्टहरू पछ्याउँछ र डोमेनको उमेर जाँच्छ। कुनै पनि टूलले लिङ्क सुरक्षित छ भनी ग्यारेन्टी दिन सक्दैन।",
+ "— Cybersecurity for everyone, not just experts.": "— साइबर सुरक्षा सबैका लागि, विशेषज्ञका लागि मात्र होइन।",
+ "Search language…": "भाषा खोज्नुहोस्…",
+ "Paste a link here, e.g. https://example.com": "यहाँ लिङ्क टाँस्नुहोस्, जस्तै https://example.com",
+ "Looks safe": "सुरक्षित देखिन्छ",
+ "Be careful": "सावधान रहनुहोस्",
+ "Likely dangerous": "सम्भवतः खतरनाक",
+ "We didn't find warning signs in this link's address. It still pays to be sure it's a site you meant to visit.": "यस लिङ्कको ठेगानामा हामीले खतराका सङ्केतहरू फेला पारेनौं। तैपनि, यो तपाईंले जान खोज्नुभएकै साइट हो भनी पक्का गर्नु राम्रो हुन्छ।",
+ "This link has some suspicious traits. Don't enter passwords or payment details unless you're certain it's genuine.": "यस लिङ्कमा केही शङ्कास्पद कुराहरू छन्। यो साँच्चै सही हो भनी पक्का नभएसम्म पासवर्ड वा भुक्तानी विवरण नहाल्नुहोस्।",
+ "This link shows strong signs of a scam or fake site. We recommend you do not open it.": "यस लिङ्कले ठगी वा नक्कली साइटका बलिया सङ्केतहरू देखाउँछ। यसलाई नखोल्न हामी सल्लाह दिन्छौं।",
+ "Lower risk": "कम जोखिम",
+ "Higher risk": "बढी जोखिम",
+ "What we found": "हामीले के फेला पार्यौं",
+ "What to do": "के गर्ने?",
+ "If you were expecting this link, it's reasonable to proceed. When in doubt, type the company's address yourself instead of clicking.": "तपाईं यो लिङ्कको अपेक्षा गर्दै हुनुहुन्थ्यो भने अगाडि बढ्नु ठीकै हो। शङ्का लागे, क्लिक गर्नुको सट्टा कम्पनीको ठेगाना आफैं टाइप गर्नुहोस्।",
+ "Go to the company's official site directly rather than through this link, and never enter your login or card details on a page you reached this way.": "यस लिङ्कमार्फत नगई कम्पनीको आधिकारिक साइटमा सिधै जानुहोस्, र यसरी पुगेको पृष्ठमा आफ्नो लगइन वा कार्ड विवरण कहिल्यै नहाल्नुहोस्।",
+ "Don't click or enter any information. Delete the message, and if it claims to be your bank or a company, contact them using a number or app you already trust.": "क्लिक नगर्नुहोस् वा कुनै जानकारी नहाल्नुहोस्। सन्देश मेटाउनुहोस्, र यदि यो तपाईंको बैंक वा कुनै कम्पनी भएको दाबी गर्छ भने, तपाईंले पहिल्यैदेखि भरोसा गर्ने नम्बर वा एपमार्फत सम्पर्क गर्नुहोस्।",
+ "This isn't a normal web link": "यो सामान्य वेब लिङ्क होइन",
+ "It runs code or hides content instead of opening a real website. Never open it.": "यसले वास्तविक वेबसाइट खोल्नुको सट्टा कोड चलाउँछ वा सामग्री लुकाउँछ। कहिल्यै नखोल्नुहोस्।",
+ "Uses a secure connection (HTTPS)": "सुरक्षित जडान (HTTPS) प्रयोग गर्छ",
+ "Traffic to this site is encrypted. (Note: scammers can use HTTPS too, so this alone isn't proof of safety.)": "यस साइटसँगको सञ्चार इन्क्रिप्ट गरिएको छ। (सावधान: ठगहरूले पनि HTTPS प्रयोग गर्न सक्छन्, त्यसैले यति मात्रैले सुरक्षित हो भन्ने प्रमाणित हुँदैन।)",
+ "Not a secure connection": "सुरक्षित जडान होइन",
+ "This link uses plain HTTP, so anything you type could be seen by others. Real sign-in pages almost always use HTTPS.": "यो लिङ्कले साधारण HTTP प्रयोग गर्छ, त्यसैले तपाईंले टाइप गर्ने कुरा अरूले देख्न सक्छन्। वास्तविक साइन-इन पृष्ठहरूले प्रायः सधैं HTTPS प्रयोग गर्छन्।",
+ "The address is a raw number, not a name": "ठेगाना नामको सट्टा खाली नम्बर हो",
+ "Real companies use names like paypal.com, not bare IP addresses. This is a classic scam sign.": "वास्तविक कम्पनीहरूले paypal.com जस्ता नाम प्रयोग गर्छन्, खाली IP नम्बर होइन। यो ठगीको पुरानो सङ्केत हो।",
+ "Hidden destination (“@” trick)": "लुकेको गन्तव्य (“@” चाल)",
+ "The real address is hidden after an “@” symbol, a common way to disguise where a link actually goes.": "वास्तविक ठेगाना “@” चिन्हपछि लुकाइएको छ — लिङ्क वास्तवमा कहाँ जान्छ भनी छल्ने सामान्य तरिका।",
+ "Disguised letters in the address": "ठेगानामा भेष बदलिएका अक्षरहरू",
+ "The address uses look-alike foreign letters to imitate a trusted name. This is a homograph attack.": "ठेगानाले भरोसायोग्य नामको नक्कल गर्न मिल्दाजुल्दा विदेशी अक्षरहरू प्रयोग गर्छ। यो होमोग्राफ आक्रमण हो।",
+ "Unusual characters in the address": "ठेगानामा असामान्य अक्षरहरू",
+ "The web address contains non-standard characters that can be used to mimic a real site.": "वेब ठेगानामा सामान्य नभएका अक्षरहरू छन्, जुन वास्तविक साइटको नक्कल गर्न प्रयोग गर्न सकिन्छ।",
+ "Login or verification words in the link": "लिङ्कमा लगइन वा प्रमाणीकरण गराउने शब्दहरू",
+ "Shortened link — destination hidden": "छोटो पारिएको लिङ्क — गन्तव्य लुकेको",
+ "This is a link-shortener, so you can't see where it really goes until you open it. Be careful with shortened links from strangers.": "यो लिङ्क-सर्टनर हो, त्यसैले खोल्नुअघि यो साँच्चै कहाँ जान्छ भनी देखिँदैन। अपरिचितबाट आएका छोटो लिङ्कहरूसँग सावधान रहनुहोस्।",
+ "Very long, layered address": "धेरै लामो, तहगत ठेगाना",
+ "This address is stacked with many parts, which is often used to bury a fake domain inside a trusted-looking name.": "यो ठेगानामा धेरै भागहरू थुपारिएका छन्, जुन प्रायः भरोसायोग्य देखिने नामभित्र नक्कली डोमेन लुकाउन प्रयोग हुन्छ।",
+ "Lots of dashes in the name": "नाममा धेरै ड्यास छन्",
+ "Real brand domains rarely use many hyphens. Several dashes can signal a hastily-made fake site.": "वास्तविक ब्रान्ड डोमेनहरूले विरलै धेरै ड्यास प्रयोग गर्छन्। धेरै ड्यासले हतारमा बनाइएको नक्कली साइटको सङ्केत हुन सक्छ।",
+ "Unusually long link": "असाधारण रूपमा लामो लिङ्क",
+ "Very long links can hide their true destination in a wall of text.": "धेरै लामो लिङ्कहरूले आफ्नो वास्तविक गन्तव्य अक्षरहरूको भीडमा लुकाउन सक्छन्।",
+ "Heavily coded characters": "धेरै कोड गरिएका अक्षरहरू",
+ "The link is full of encoded characters (%..), which can be used to disguise its real destination.": "लिङ्क कोड गरिएका अक्षरहरू (%..) ले भरिएको छ, जसले यसको वास्तविक गन्तव्य छल्न सक्छ।",
+ "Another web address hidden inside": "भित्र अर्को वेब ठेगाना लुकेको",
+ "There's a second link buried inside this one — a trick used to redirect you somewhere unexpected.": "यस लिङ्कभित्र अर्को लिङ्क लुकाइएको छ — तपाईंलाई अनपेक्षित ठाउँमा पठाउन प्रयोग हुने चाल।",
+ "Running deeper checks (redirects, domain age)\u2026": "थप जाँच गर्दै (रिडाइरेक्ट, डोमेनको उमेर)\u2026",
+ "Reported as dangerous by Google Safe Browsing": "Google Safe Browsing ले खतरनाक भनी रिपोर्ट गरेको",
+ "Brand-new website": "एकदमै नयाँ वेबसाइट",
+ "Redirects to a different website": "फरक वेबसाइटमा रिडाइरेक्ट गर्छ",
+ "Too many redirects": "धेरै रिडाइरेक्टहरू",
+ "Scan a QR code": "QR कोड स्क्यान गर्नुहोस्",
+ "Use camera": "क्यामेरा प्रयोग गर्नुहोस्",
+ "Upload image": "तस्बिर अपलोड गर्नुहोस्",
+ "Close": "बन्द गर्नुहोस्",
+ "Scanning happens on your device. The picture is never uploaded.": "स्क्यान तपाईंकै डिभाइसमा हुन्छ। तस्बिर कहिल्यै अपलोड गरिँदैन।",
+ "Camera isn't available in this browser. Try uploading a photo of the QR code instead.": "यो ब्राउजरमा क्यामेरा उपलब्ध छैन। बरु QR कोडको फोटो अपलोड गर्नुहोस्।",
+ "Couldn't open the camera. Allow camera access, or upload a photo of the QR code instead.": "क्यामेरा खोल्न सकिएन। क्यामेरा अनुमति दिनुहोस्, वा QR कोडको फोटो अपलोड गर्नुहोस्।",
+ "That file couldn't be read as an image.": "त्यो फाइल तस्बिरका रूपमा पढ्न सकिएन।",
+ "No QR code found in that image. Try a clearer, closer photo.": "त्यस तस्बिरमा QR कोड फेला परेन। अझ स्पष्ट र नजिकबाट खिचेको फोटो प्रयास गर्नुहोस्।",
+ "This QR code doesn't contain a web link, so there's nothing to check.": "यो QR कोडमा वेब लिङ्क छैन, त्यसैले जाँच्ने केही छैन।",
+ "Report a scam": "ठगी रिपोर्ट गर्नुहोस्",
+ "Report this link as a scam": "यो लिङ्क ठगीको रूपमा रिपोर्ट गर्नुहोस्",
+ "Help protect others by reporting a suspicious link.": "शङ्कास्पद लिङ्क रिपोर्ट गरेर अरूलाई जोगाउन मद्दत गर्नुहोस्।",
+ "Link": "लिङ्क",
+ "What kind of scam is it?": "यो कस्तो ठगी हो?",
+ "Phishing (fake login page)": "फिसिङ (नक्कली लगइन पृष्ठ)",
+ "Malware or harmful download": "म्यालवेयर वा हानिकारक डाउनलोड",
+ "Fake shop or shopping scam": "नक्कली पसल वा किनमेल ठगी",
+ "Pretends to be a company or person": "कम्पनी वा व्यक्तिको नक्कल गर्छ",
+ "Found in a QR code": "QR कोडमा फेला परेको",
+ "Something else": "अरू कुनै",
+ "Details (optional)": "विवरण (ऐच्छिक)",
+ "What happened? Please don't include personal details.": "के भयो? कृपया व्यक्तिगत विवरण नराख्नुहोस्।",
+ "We save the link (without anything after “?” or “#”), your category and note. Your IP address is never saved; only a one-way hash code (made with a secret key) is used to stop duplicate reports.": "हामी लिङ्क (“?” वा “#” पछिको भाग बिना), तपाईंले छानेको प्रकार र टिपोट सेभ गर्छौं। तपाईंको IP ठेगाना कहिल्यै सेभ गरिँदैन; दोहोरिएका रिपोर्ट रोक्न गोप्य कुञ्जीले बनाइएको हाश (एकतर्फी) कोड मात्र प्रयोग हुन्छ।",
+ "Send report": "रिपोर्ट पठाउनुहोस्",
+ "Thank you! Your report helps protect others.": "धन्यवाद! तपाईंको रिपोर्टले अरूलाई जोगाउँछ।",
+ "You've already reported this site recently. Thank you!": "तपाईंले यो साइट हालै रिपोर्ट गरिसक्नुभएको छ। धन्यवाद!",
+ "Please enter a valid web link to report.": "रिपोर्ट गर्न मान्य वेब लिङ्क राख्नुहोस्।",
+ "Too many reports right now. Please try again in a minute.": "अहिले धेरै रिपोर्ट भए। कृपया एक मिनेटपछि फेरि प्रयास गर्नुहोस्।",
+ "Please complete the verification first.": "कृपया पहिले प्रमाणीकरण पूरा गर्नुहोस्।",
+ "Couldn't send the report. Please try again later.": "रिपोर्ट पठाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+ "Reported by other users": "अन्य प्रयोगकर्ताले रिपोर्ट गरेको",
+ "Flagged as dangerous by security vendors": "सुरक्षा कम्पनीहरूले खतरनाक भनी चिन्ह लगाएका",
+ "Flagged by a few security vendors": "केही सुरक्षा कम्पनीहरूले चेतावनी दिएका",
+ "We couldn't find a web link in that text.": "त्यो पाठमा वेब लिङ्क फेला परेन।",
+ "We found several links in your text. Choose one to check:": "तपाईंको पाठमा धेरै लिङ्क फेला परे। जाँच्न एउटा छान्नुहोस्:",
+ "Check": "जाँच्नुहोस्",
+ "Recent checks": "हालैका जाँचहरू",
+ "Saved only on this device.": "यो डिभाइसमा मात्र राखिन्छ।",
+ "Clear history": "इतिहास मेटाउनुहोस्",
+ "Stop saving": "सेभ गर्न बन्द गर्नुहोस्",
+ "Turn on history": "इतिहास सुरु गर्नुहोस्",
+ "Privacy & About": "गोपनीयता र हाम्रो बारेमा",
+ "Security certificate problem": "सुरक्षा प्रमाणपत्रमा समस्या",
+ "This site's secure (HTTPS) connection could not be set up safely. Its certificate may be expired, self-signed or issued for a different website, so don't enter any information.": "यो साइटको सुरक्षित (HTTPS) जडान सुरक्षित रूपमा स्थापना गर्न सकिएन। यसको प्रमाणपत्र म्याद सकिएको, आफैँले हस्ताक्षर गरेको वा फरक वेबसाइटका लागि जारी गरिएको हुन सक्छ, त्यसैले कुनै जानकारी नहाल्नुहोस्।",
+ "Valid security certificate": "मान्य सुरक्षा प्रमाणपत्र",
+ "Security certificate expires soon": "सुरक्षा प्रमाणपत्रको म्याद नजिकै सकिँदैछ",
+ "This link is on a known list of scam, malware or harmful sites. Do not open it.": "यो लिङ्क ठगी, म्यालवेयर वा हानिकारक साइटहरूको ज्ञात सूचीमा छ। यसलाई नखोल्नुहोस्।",
+ "Very recently created website": "हालसालै बनाइएको वेबसाइट",
+ "Long-established website": "लामो समयदेखि सञ्चालित वेबसाइट",
+ "The final destination looks suspicious": "अन्तिम गन्तव्य शङ्कास्पद देखिन्छ",
+ "Short link opened for you": "छोटो लिङ्क तपाईंका लागि खोलियो",
+ "This link bounces through a long chain of redirects, a common way to hide the real destination.": "यो लिङ्क रिडाइरेक्टको लामो शृङ्खलाबाट जान्छ, जुन वास्तविक गन्तव्य लुकाउने सामान्य तरिका हो।",
+ "We couldn't reach this site": "हामी यो साइटमा पुग्न सकेनौं",
+ "It may be offline or already taken down. Scam sites are often short-lived.": "यो अफलाइन वा पहिल्यै हटाइएको हुन सक्छ। ठगी साइटहरू प्रायः अल्पकालीन हुन्छन्।",
+ "Not a normal web link": "सामान्य वेब लिङ्क होइन",
+ "International characters in the address": "ठेगानामा अन्तर्राष्ट्रिय अक्षरहरू",
+ "This address uses non-English letters. That's normal for sites in other languages, but check carefully that it's the site you expected.": "यो ठेगानामा अङ्ग्रेजी बाहेकका अक्षर प्रयोग भएका छन्। अन्य भाषाका साइटका लागि यो सामान्य हो, तर यो तपाईंले सोचेकै साइट हो भनी राम्ररी जाँच्नुहोस्।",
+ "Everyday websites use the standard ports. A custom port is uncommon for normal browsing.": "सामान्य वेबसाइटले मानक पोर्ट प्रयोग गर्छन्। सामान्य ब्राउजिङमा अनुकूलित पोर्ट असामान्य हो।",
+ "That doesn't look like a valid link. Try something like https://example.com": "यो मान्य लिङ्क जस्तो देखिँदैन। https://example.com जस्तै प्रयास गर्नुहोस्।",
+ "Please paste a link first.": "कृपया पहिले लिङ्क टाँस्नुहोस्।",
+ "Safe preview": "सुरक्षित पूर्वावलोकन",
+ "Show a safe preview": "सुरक्षित पूर्वावलोकन देखाउनुहोस्",
+ "Taking a preview…": "पूर्वावलोकन बनाउँदै…",
+ "A screenshot taken by our server. Nothing from this site ran on your device. The page may look different when opened normally.": "यो हाम्रो सर्भरले खिचेको स्क्रिनसट हो। यो साइटको केही पनि तपाईंको डिभाइसमा चलेको छैन। सामान्य रूपमा खोल्दा पृष्ठ फरक देखिन सक्छ।",
+ "Preview isn't available right now. Please try again later.": "अहिले पूर्वावलोकन उपलब्ध छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+ "This link can't be previewed.": "यो लिङ्कको पूर्वावलोकन गर्न सकिँदैन।",
+ "Couldn't take a preview. The site may be offline or may block our server.": "पूर्वावलोकन बनाउन सकिएन। साइट अफलाइन वा हाम्रो सर्भरलाई ब्लक गरेको हुन सक्छ।",
+ "Deeper check paused": "थप जाँच रोकिएको",
+ "You've reached today's limit for deeper checks. Please try again tomorrow.": "तपाईंको आजको थप जाँचको सीमा पुग्यो। कृपया भोलि फेरि प्रयास गर्नुहोस्।",
+ "Please confirm you're a person to see the preview.": "पूर्वावलोकन हेर्न कृपया तपाईं मान्छे हो भनी पुष्टि गर्नुहोस्।",
+ "You've checked many links in a short time. Please wait a minute to run the deeper check again.": "तपाईंले छोटो समयमा धेरै लिङ्क जाँच्नुभयो। थप जाँच फेरि चलाउन कृपया एक मिनेट पर्खनुहोस्।",
+ "No warning signs in the address": "ठेगानामा कुनै खतराका सङ्केत छैनन्",
+ "The link's structure looks clean and ordinary.": "लिङ्कको बनोट सफा र सामान्य देखिन्छ।"
+};
+
+
+/* ---------- built-in Japanese (offline, hand-written) ---------- */
+const JA_BUILTIN = {
+ "Check if a link is safe before you click.": "リンクをクリックする前に、安全かどうかを確認しましょう。",
+ "Paste any link from an email or text message. SafeLink explains, in plain words, whether it looks safe. The first check starts in your browser; deeper checks run on our server.": "メールやメッセージに届いたリンクをここに貼り付けてください。SafeLink が安全そうかどうかを、わかりやすい言葉で説明します。最初の確認はブラウザ上で始まり、詳しい確認は当サーバーで行われます。",
+ "Check link": "リンクを確認",
+ "Try an example:": "例を試す：",
+ "Obvious scam": "明らかな詐欺",
+ "Sneaky lookalike": "巧妙なそっくりサイト",
+ "Safe site": "安全なサイト",
+ "Your privacy:": "プライバシーについて：",
+ "SafeLink first checks the link's address and structure in your browser. For a deeper check, the link (without anything after “?” or “#”) is sent to our server, which also asks other security services (such as Google Safe Browsing and VirusTotal) about it. We don't store the links you check, but our host, Cloudflare, may log requests. See Privacy & About for details.": "SafeLink はリンクのアドレスと構造をまずブラウザ内で確認します。さらに詳しく調べる場合のみ、リンク（「?」や「#」より後ろは除く）を当サーバーに送信し、他のセキュリティサービス（Google セーフブラウジングや VirusTotal など）にも確認します。確認したリンクの一覧は保存しませんが、ホスティング元のCloudflareがアクセスログを記録することがあります。詳しくは「プライバシーと概要」をご覧ください。",
+ "Good to know:": "ご注意：",
+ "SafeLink reads the warning signs in the link itself, then (when online) follows redirects and checks the domain's age through a secure backend. No tool can guarantee a link is safe.": "SafeLink はまずリンク自体に書かれた危険な兆候を読み取り、その後（オンライン時は）安全なバックエンドでリダイレクトをたどり、ドメインの登録からの経過年数を確認します。リンクが安全であると保証できるツールはありません。",
+ "— Cybersecurity for everyone, not just experts.": "— 専門家だけでなく、すべての人のためのサイバーセキュリティ。",
+ "Search language…": "言語を検索…",
+ "Paste a link here, e.g. https://example.com": "ここにリンクを貼り付け（例：https://example.com）",
+ "Looks safe": "安全そうです",
+ "Be careful": "注意してください",
+ "Likely dangerous": "危険な可能性が高いです",
+ "We didn't find warning signs in this link's address. It still pays to be sure it's a site you meant to visit.": "このリンクのアドレスに危険な兆候は見つかりませんでした。それでも、開こうとしていたサイトかどうかは必ず確認しましょう。",
+ "This link has some suspicious traits. Don't enter passwords or payment details unless you're certain it's genuine.": "このリンクには怪しい特徴があります。本物だと確信できるまで、パスワードや支払い情報は入力しないでください。",
+ "This link shows strong signs of a scam or fake site. We recommend you do not open it.": "このリンクには詐欺または偽サイトの強いサインがあります。開かないことをおすすめします。",
+ "Lower risk": "低リスク",
+ "Higher risk": "高リスク",
+ "What we found": "確認できたこと",
+ "What to do": "おすすめの対応",
+ "If you were expecting this link, it's reasonable to proceed. When in doubt, type the company's address yourself instead of clicking.": "このリンクが届くのを予想していた場合は、先に進んでもよいでしょう。迷ったら、クリックせずに会社のアドレスを自分で入力してください。",
+ "Go to the company's official site directly rather than through this link, and never enter your login or card details on a page you reached this way.": "このリンクではなく、会社の公式サイトに直接アクセスしてください。この方法で開いたページには、ログイン情報やカード情報を絶対に入力しないでください。",
+ "Don't click or enter any information. Delete the message, and if it claims to be your bank or a company, contact them using a number or app you already trust.": "クリックしたり、情報を入力したりしないでください。メッセージは削除し、銀行や会社を名乗っている場合は、すでに信頼している電話番号やアプリから連絡してください。",
+ "This isn't a normal web link": "通常のウェブリンクではありません",
+ "It runs code or hides content instead of opening a real website. Never open it.": "本物のウェブサイトを開くのではなく、コードを実行したり内容を隠したりします。絶対に開かないでください。",
+ "Uses a secure connection (HTTPS)": "安全な接続（HTTPS）を使用しています",
+ "Traffic to this site is encrypted. (Note: scammers can use HTTPS too, so this alone isn't proof of safety.)": "このサイトとの通信は暗号化されています。（注意：詐欺師もHTTPSを使えるため、これだけで安全とは言えません。）",
+ "Not a secure connection": "安全な接続ではありません",
+ "This link uses plain HTTP, so anything you type could be seen by others. Real sign-in pages almost always use HTTPS.": "このリンクは暗号化されていないHTTPを使っているため、入力した内容が他人に見られる可能性があります。本物のログインページはほとんどHTTPSを使っています。",
+ "The address is a raw number, not a name": "アドレスが名前ではなく数字の羅列です",
+ "Real companies use names like paypal.com, not bare IP addresses. This is a classic scam sign.": "本物の企業は paypal.com のような名前を使い、IPアドレスだけを使うことはありません。典型的な詐欺のサインです。",
+ "Hidden destination (“@” trick)": "隠された宛先（「@」のトリック）",
+ "The real address is hidden after an “@” symbol, a common way to disguise where a link actually goes.": "本当のアドレスが「@」記号の後ろに隠されています。リンクの本当の行き先を偽装するよくある手口です。",
+ "Disguised letters in the address": "アドレス内の偽装された文字",
+ "The address uses look-alike foreign letters to imitate a trusted name. This is a homograph attack.": "信頼できる名前をまねるため、似た外国の文字がアドレスに使われています。ホモグラフ攻撃です。",
+ "Unusual characters in the address": "アドレス内の見慣れない文字",
+ "The web address contains non-standard characters that can be used to mimic a real site.": "ウェブアドレスに、本物のサイトをまねるために使われる可能性のある特殊な文字が含まれています。",
+ "Login or verification words in the link": "ログインや認証を促す言葉がリンクに含まれています",
+ "Shortened link — destination hidden": "短縮リンク — 行き先が隠れています",
+ "This is a link-shortener, so you can't see where it really goes until you open it. Be careful with shortened links from strangers.": "これは短縮リンクのため、開くまで本当の行き先がわかりません。知らない人から届いた短縮リンクには注意してください。",
+ "Very long, layered address": "サブドメインが多いアドレス",
+ "This address is stacked with many parts, which is often used to bury a fake domain inside a trusted-looking name.": "このアドレスは多くの部分が重ねられています。信頼できそうな名前の中に偽のドメインを埋め込むためによく使われる手口です。",
+ "Lots of dashes in the name": "名前にハイフンが多い",
+ "Real brand domains rarely use many hyphens. Several dashes can signal a hastily-made fake site.": "本物のブランドのドメインでハイフンを多用することはほとんどありません。ハイフンが多い場合、急ごしらえの偽サイトの可能性があります。",
+ "Unusually long link": "異常に長いリンク",
+ "Very long links can hide their true destination in a wall of text.": "非常に長いリンクは、文字の羅列の中に本当の行き先を隠すことがあります。",
+ "Heavily coded characters": "エンコードされた文字が多い",
+ "The link is full of encoded characters (%..), which can be used to disguise its real destination.": "リンクにエンコードされた文字（%..）が多く含まれており、本当の行き先を偽装するために使われることがあります。",
+ "Another web address hidden inside": "別のウェブアドレスが中に隠れています",
+ "There's a second link buried inside this one — a trick used to redirect you somewhere unexpected.": "このリンクの中に別のリンクが埋め込まれています。予期しない場所に転送するための手口です。",
+ "Running deeper checks (redirects, domain age)…": "詳しく確認中（リダイレクト、ドメインの登録からの経過年数）…",
+ "Reported as dangerous by Google Safe Browsing": "Google セーフブラウジングが危険と報告しています",
+ "This link is on a known list of scam, malware or harmful sites. Do not open it.": "このリンクは、詐欺・マルウェア・有害サイトの既知リストに載っています。開かないでください。",
+ "Brand-new website": "作られたばかりのウェブサイト",
+ "Very recently created website": "最近作られたばかりのウェブサイト",
+ "Long-established website": "長く運営されているウェブサイト",
+ "Redirects to a different website": "別のウェブサイトに転送されます",
+ "The final destination looks suspicious": "最終的な行き先が怪しい",
+ "Short link opened for you": "短縮リンクを展開しました",
+ "Too many redirects": "リダイレクトが多すぎます",
+ "Scan a QR code": "QRコードをスキャン",
+ "Use camera": "カメラを使う",
+ "Upload image": "画像をアップロード",
+ "Close": "閉じる",
+ "Scanning happens on your device. The picture is never uploaded.": "スキャンはお使いの端末上で行われます。画像がアップロードされることはありません。",
+ "Camera isn't available in this browser. Try uploading a photo of the QR code instead.": "このブラウザではカメラを使用できません。代わりにQRコードの写真をアップロードしてください。",
+ "Couldn't open the camera. Allow camera access, or upload a photo of the QR code instead.": "カメラを開けませんでした。カメラへのアクセスを許可するか、QRコードの写真をアップロードしてください。",
+ "That file couldn't be read as an image.": "そのファイルは画像として読み込めませんでした。",
+ "No QR code found in that image. Try a clearer, closer photo.": "その画像にQRコードが見つかりませんでした。より鮮明で近くから撮った写真をお試しください。",
+ "This QR code doesn't contain a web link, so there's nothing to check.": "このQRコードにはウェブリンクが含まれていないため、確認するものがありません。",
+ "Report a scam": "詐欺を報告",
+ "Report this link as a scam": "このリンクを詐欺として報告",
+ "Help protect others by reporting a suspicious link.": "怪しいリンクを報告して、他の人を守りましょう。",
+ "Link": "リンク",
+ "What kind of scam is it?": "どんな詐欺ですか？",
+ "Phishing (fake login page)": "フィッシング（偽のログインページ）",
+ "Malware or harmful download": "マルウェア・有害なダウンロード",
+ "Fake shop or shopping scam": "偽ショップ・ショッピング詐欺",
+ "Pretends to be a company or person": "企業や個人のなりすまし",
+ "Found in a QR code": "QRコードで見つけた",
+ "Something else": "その他",
+ "Details (optional)": "詳細（任意）",
+ "What happened? Please don't include personal details.": "何がありましたか？個人情報は含めないでください。",
+ "We save the link (without anything after “?” or “#”), your category and note. Your IP address is never saved; only a one-way hash code (made with a secret key) is used to stop duplicate reports.": "保存するのは、リンク（「?」や「#」より後ろは除く）、選択した種類、メモのみです。IPアドレスは一切保存せず、重複報告を防ぐために、秘密の鍵で作ったハッシュ値（元に戻せない変換コード）だけを使います。",
+ "Send report": "報告を送信",
+ "Thank you! Your report helps protect others.": "ありがとうございます！あなたの報告が他の人を守ります。",
+ "You've already reported this site recently. Thank you!": "このサイトは最近すでに報告されています。ありがとうございます！",
+ "Please enter a valid web link to report.": "報告する有効なウェブリンクを入力してください。",
+ "Too many reports right now. Please try again in a minute.": "報告が多すぎます。1分ほどしてからもう一度お試しください。",
+ "Please complete the verification first.": "先に確認を完了してください。",
+ "Couldn't send the report. Please try again later.": "報告を送信できませんでした。後でもう一度お試しください。",
+ "Reported by other users": "他のユーザーから報告があります",
+ "Flagged as dangerous by security vendors": "セキュリティベンダーが危険と判定しています",
+ "Flagged by a few security vendors": "一部のセキュリティベンダーが警告しています",
+ "We couldn't find a web link in that text.": "そのテキストにはウェブリンクが見つかりませんでした。",
+ "We found several links in your text. Choose one to check:": "テキスト内に複数のリンクが見つかりました。確認するリンクを選んでください：",
+ "Check": "確認",
+ "Recent checks": "最近確認したリンク",
+ "Saved only on this device.": "この端末にのみ保存されます。",
+ "Clear history": "履歴を消去",
+ "Stop saving": "保存を停止",
+ "Turn on history": "履歴をオンにする",
+ "Privacy & About": "プライバシーと概要",
+ "Security certificate problem": "セキュリティ証明書に問題があります",
+ "This site's secure (HTTPS) connection could not be set up safely. Its certificate may be expired, self-signed or issued for a different website, so don't enter any information.": "このサイトの安全な接続（HTTPS）を確立できませんでした。証明書の期限切れ、自己署名、または別のサイト用に発行されている可能性があります。情報は入力しないでください。",
+ "Valid security certificate": "有効なセキュリティ証明書",
+ "Security certificate expires soon": "セキュリティ証明書の期限が近づいています",
+ "Safe preview": "安全なプレビュー",
+ "Show a safe preview": "安全なプレビューを表示",
+ "Taking a preview…": "プレビューを作成中…",
+ "A screenshot taken by our server. Nothing from this site ran on your device. The page may look different when opened normally.": "当サーバーが撮影したスクリーンショットです。このサイトのコードはお使いの端末では実行されていません。通常に開くと表示が異なる場合があります。",
+ "Preview isn't available right now. Please try again later.": "現在プレビューを利用できません。後でもう一度お試しください。",
+ "This link can't be previewed.": "このリンクはプレビューできません。",
+ "Couldn't take a preview. The site may be offline or may block our server.": "プレビューを作成できませんでした。サイトがオフラインか、当サーバーをブロックしている可能性があります。",
+ "Deeper check paused": "詳細確認を一時停止中",
+ "You've reached today's limit for deeper checks. Please try again tomorrow.": "本日の詳細確認の上限に達しました。明日もう一度お試しください。",
+ "Please confirm you're a person to see the preview.": "プレビューを表示するには、人間であることを確認してください。",
+ "You've checked many links in a short time. Please wait a minute to run the deeper check again.": "短時間に多くのリンクを確認しました。詳細確認を再度行うには、1分ほどお待ちください。",
+ "This link bounces through a long chain of redirects, a common way to hide the real destination.": "このリンクは長いリダイレクトの連鎖を経由します。本当の行き先を隠すためによく使われる手口です。",
+ "We couldn't reach this site": "このサイトに接続できませんでした",
+ "It may be offline or already taken down. Scam sites are often short-lived.": "オフラインか、すでに閉鎖された可能性があります。詐欺サイトは短命なことが多いです。",
+ "Not a normal web link": "通常のウェブリンクではありません",
+ "International characters in the address": "アドレスに多言語の文字が含まれています",
+ "This address uses non-English letters. That's normal for sites in other languages, but check carefully that it's the site you expected.": "このアドレスには英語以外の文字が使われています。他言語のサイトでは普通ですが、目的のサイトかどうかよく確認してください。",
+ "Everyday websites use the standard ports. A custom port is uncommon for normal browsing.": "普通のウェブサイトは標準ポートを使います。通常の閲覧でカスタムポートはあまり見られません。",
+ "That doesn't look like a valid link. Try something like https://example.com": "有効なリンクではないようです。https://example.com のように入力してみてください。",
+ "Please paste a link first.": "まずリンクを貼り付けてください。",
+ "No warning signs in the address": "アドレスに危険な兆候はありません",
+ "The link's structure looks clean and ordinary.": "リンクの構造はきれいで、ごく普通に見えます。"
+};
+/* sentences that contain changing parts (names, numbers): matched by pattern, no network needed */
+const q=t=>t.replace(/\u201d, \u201c/g,"\u300d\u300c");
+const jaDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?m[1]+"年"+Number(m[2])+"月"+Number(m[3])+"日":s;};
+const JA_PATTERNS = [
+ [/^Issued by (.+) and valid until (\d{4}-\d{2}-\d{2})\. A valid certificate only means the connection is encrypted, not that the site is trustworthy\.$/, m=>"発行元は "+m[1]+"、有効期限は "+jaDate(m[2])+" です。有効な証明書は通信が暗号化されていることを示すだけで、サイトが信頼できるという意味ではありません。"],
+ [/^This site's certificate expires on (\d{4}-\d{2}-\d{2})\.$/, m=>"このサイトの証明書は "+jaDate(m[1])+" に期限切れになります。"],
+ [/^(\d+) security vendors on VirusTotal flag this link as malicious or phishing\.$/, m=>"VirusTotal上の"+m[1]+"社のセキュリティベンダーが、このリンクをマルウェアまたはフィッシングとして検出しています。"],
+ [/^(\d+) security vendors? on VirusTotal flagged this link\. It may be a false alarm, so be careful\.$/, m=>"VirusTotal上の"+m[1]+"社のセキュリティベンダーがこのリンクを警告しています。誤検知の可能性もありますが、注意してください。"],
+ [/^(\d+) (?:person has|people have) reported this site as suspicious on SafeLink\.$/, m=>m[1]+"人がSafeLinkでこのサイトを怪しいと報告しています。"],
+ [/^Uses the name “(.+)” with a suspicious ending$/, m=>"「"+m[1]+"」の名前が不審なドメイン末尾で使われています"],
+ [/^“(.+)” is a real brand, but “\.(.+)” is not where it normally lives\. Scammers register the same name under cheap endings\.$/, m=>"「"+m[1]+"」は実在のブランドですが、「."+m[2]+"」は通常使われるドメインではありません。詐欺師は同じ名前を安価なドメインの末尾で登録します。"],
+ [/^Looks like “(.+)” but isn't$/, m=>"「"+m[1]+"」に似ていますが、別物です"],
+ [/^The address is a near-copy of (.+) \((.+)\)\. Tiny spelling changes or look-alike characters like this are how fake sites trick people\.$/, m=>"このアドレスは "+m[1]+"（"+m[2]+"）のほぼコピーです。このようなわずかなつづりの違いや似た文字は、偽サイトが人をだます手口です。"],
+ [/^Uses the name “(.+)” in the wrong place$/, m=>"「"+m[1]+"」の名前が不自然な場所で使われています"],
+ [/^“(.+?)” appears in the address, but the real owner of this link is “(.+?)” — not (.+?)\. Scammers put trusted names in the front to look official\.$/, m=>"「"+m[1]+"」がアドレスに含まれていますが、このリンクの運営元は「"+m[2]+"」であり、「"+m[3]+"」ではありません。詐欺師は公式に見せるため、信頼できる名前を前に置きます。"],
+ [/^Words like “(.+)” are often used to lure you into signing in or “verifying” on a fake page\.$/, m=>"「"+q(m[1])+"」のような言葉は、偽のページでログインや認証をさせるためによく使われます。"],
+ [/^Uncommon web ending \(\.(.+)\)$/, m=>"珍しいドメインの末尾（."+m[1]+"）"],
+ [/^The “\.(.+)” ending is cheap and heavily used by scam sites\. It's not automatically bad, but it's worth extra caution\.$/, m=>"「."+m[1]+"」は安価で、詐欺サイトに多用されています。必ずしも悪いわけではありませんが、特に注意が必要です。"],
+ [/^Connects on an unusual port \(:(\d+)\)$/, m=>"特殊なポート（:"+m[1]+"）で接続します"],
+ [/^This link uses “(.+):” instead of http\/https\. It may download a file or open another program, so only continue if you fully trust the sender\.$/, m=>"このリンクは http/https ではなく「"+m[1]+"」を使っています。ファイルをダウンロードしたり別のプログラムを開いたりする可能性があるため、送信者を完全に信頼できる場合のみ進んでください。"],
+ [/^This site's domain was registered only (\d+) days? ago\. Scammers often use freshly made domains\.$/, m=>"このサイトのドメインはわずか"+m[1]+"日前に登録されました。詐欺師は作りたてのドメインをよく使います。"],
+ [/^This site's domain was registered only (\d+) days ago\. Be extra careful before entering any details\.$/, m=>"このサイトのドメインはわずか"+m[1]+"日前に登録されました。情報を入力する前に十分注意してください。"],
+ [/^This domain was registered about (\d+) years? ago\. \(Age alone doesn't prove it's safe\.\)$/, m=>"このドメインは約"+m[1]+"年前に登録されました。（古いというだけで安全とは限りません。）"],
+ [/^After (\d+) redirects?, this link actually lands on “(.+)”\. Make sure that's where you expect to go\.$/, m=>m[1]+"回のリダイレクトの後、このリンクは実際に「"+m[2]+"」に到達します。そこが想定した行き先か確認してください。"],
+ [/^The link ends up at “(.+)”, which shows: (.+)\.$/, m=>"リンクの最終的な行き先は「"+m[1]+"」で、次の問題があります："+(JA_BUILTIN[m[2]]||fromPatterns("ja",m[2])||m[2])+"。"],
+ [/^This short link leads to “(.+)”\. Judge the link by that real destination\.$/, m=>"この短縮リンクの行き先は「"+m[1]+"」です。その本当の行き先で判断してください。"],
+];
+
+/* the same sentences with changing parts, in Nepali (no network needed) */
+const NE_PATTERNS = [
+ [/^Looks like “(.+)” but isn't$/, m=>"“"+m[1]+"” जस्तो देखिन्छ, तर होइन"],
+ [/^The address is a near-copy of (.+) \((.+)\)\. Tiny spelling changes or look-alike characters like this are how fake sites trick people\.$/, m=>"यो ठेगाना "+m[1]+" ("+m[2]+") को लगभग नक्कल हो। यस्ता साना हिज्जे परिवर्तन वा मिल्दाजुल्दा अक्षरबाट नक्कली साइटहरूले मानिसलाई छल्छन्।"],
+ [/^Uses the name “(.+)” in the wrong place$/, m=>"“"+m[1]+"” नाम गलत ठाउँमा प्रयोग गरिएको छ"],
+ [/^“(.+?)” appears in the address, but the real owner of this link is “(.+?)” — not (.+?)\. Scammers put trusted names in the front to look official\.$/, m=>"“"+m[1]+"” ठेगानामा देखिन्छ, तर यो लिङ्कको वास्तविक मालिक “"+m[2]+"” हो, "+m[3]+" होइन। ठगहरूले आधिकारिक देखिन भरोसायोग्य नाम अगाडि राख्छन्।"],
+ [/^Uses the name “(.+)” with a suspicious ending$/, m=>"“"+m[1]+"” नाम शङ्कास्पद अन्त्यसँग प्रयोग गरिएको छ"],
+ [/^“(.+)” is a real brand, but “\.(.+)” is not where it normally lives\. Scammers register the same name under cheap endings\.$/, m=>"“"+m[1]+"” वास्तविक ब्रान्ड हो, तर “."+m[2]+"” त्यसको सामान्य ठाउँ होइन। ठगहरूले उही नाम सस्तो अन्त्यमा दर्ता गर्छन्।"],
+ [/^Words like “(.+)” are often used to lure you into signing in or “verifying” on a fake page\.$/, m=>"“"+m[1]+"” जस्ता शब्द नक्कली पृष्ठमा साइन इन वा “प्रमाणीकरण” गराउन प्रायः प्रयोग गरिन्छन्।"],
+ [/^Uncommon web ending \(\.(.+)\)$/, m=>"असामान्य वेब अन्त्य (."+m[1]+")"],
+ [/^The “\.(.+)” ending is cheap and heavily used by scam sites\. It's not automatically bad, but it's worth extra caution\.$/, m=>"“."+m[1]+"” अन्त्य सस्तो छ र ठगी साइटहरूले धेरै प्रयोग गर्छन्। यो आफैँमा खराब होइन, तर थप सावधानी अपनाउन लायक छ।"],
+ [/^Connects on an unusual port \(:(\d+)\)$/, m=>"असामान्य पोर्ट (:"+m[1]+") मा जोडिन्छ"],
+ [/^This link uses “(.+):” instead of http\/https\. It may download a file or open another program, so only continue if you fully trust the sender\.$/, m=>"यो लिङ्कले http/https को सट्टा “"+m[1]+"” प्रयोग गर्छ। यसले फाइल डाउनलोड गर्न वा अर्को कार्यक्रम खोल्न सक्छ, त्यसैले पठाउनेमा पूर्ण भरोसा भए मात्र अगाडि बढ्नुहोस्।"],
+ [/^This site's domain was registered only (\d+) days? ago\. Scammers often use freshly made domains\.$/, m=>"यो साइटको डोमेन "+m[1]+" दिन अघि मात्र दर्ता भएको हो। ठगहरूले प्रायः नयाँ बनाइएका डोमेन प्रयोग गर्छन्।"],
+ [/^This site's domain was registered only (\d+) days ago\. Be extra careful before entering any details\.$/, m=>"यो साइटको डोमेन "+m[1]+" दिन अघि मात्र दर्ता भएको हो। कुनै विवरण हाल्नुअघि विशेष सावधानी अपनाउनुहोस्।"],
+ [/^This domain was registered about (\d+) years? ago\. \(Age alone doesn't prove it's safe\.\)$/, m=>"यो डोमेन करिब "+m[1]+" वर्ष अघि दर्ता भएको हो। (उमेर मात्रैले सुरक्षित भन्ने प्रमाणित हुँदैन।)"],
+ [/^After (\d+) redirects?, this link actually lands on “(.+)”\. Make sure that's where you expect to go\.$/, m=>m[1]+" पटक रिडाइरेक्ट पछि, यो लिङ्क वास्तवमा “"+m[2]+"” मा पुग्छ। त्यही ठाउँमा जान खोजेको हो भनी पक्का गर्नुहोस्।"],
+ [/^The link ends up at “(.+)”, which shows: (.+)\.$/, m=>"लिङ्क अन्त्यमा “"+m[1]+"” मा पुग्छ, जहाँ यो समस्या देखिन्छ: "+(NE_BUILTIN[m[2]]||fromPatterns("ne",m[2])||m[2])+"।"],
+ [/^This short link leads to “(.+)”\. Judge the link by that real destination\.$/, m=>"यो छोटो लिङ्कले “"+m[1]+"” मा पुर्‍याउँछ। त्यही वास्तविक गन्तव्यका आधारमा लिङ्कको मूल्याङ्कन गर्नुहोस्।"],
+ [/^(\d+) security vendors on VirusTotal flag this link as malicious or phishing\.$/, m=>"VirusTotal मा "+m[1]+" सुरक्षा कम्पनीले यो लिङ्कलाई खतरनाक वा फिसिङ भनी चिन्ह लगाएका छन्।"],
+ [/^(\d+) security vendors? on VirusTotal flagged this link\. It may be a false alarm, so be careful\.$/, m=>"VirusTotal मा "+m[1]+" सुरक्षा कम्पनीले यो लिङ्कमा चेतावनी दिएका छन्। यो गलत अलार्म पनि हुन सक्छ, तर सावधान रहनुहोस्।"],
+ [/^(\d+) (?:person has|people have) reported this site as suspicious on SafeLink\.$/, m=>"SafeLink मा "+m[1]+" जनाले यो साइटलाई शङ्कास्पद भनी रिपोर्ट गरेका छन्।"],
+ [/^Issued by (.+) and valid until (\d{4}-\d{2}-\d{2})\. A valid certificate only means the connection is encrypted, not that the site is trustworthy\.$/, m=>"जारीकर्ता "+m[1]+", "+m[2]+" सम्म मान्य। मान्य प्रमाणपत्रले जडान इन्क्रिप्ट गरिएको छ भन्ने मात्र जनाउँछ, साइट भरोसायोग्य छ भन्ने होइन।"],
+ [/^This site's certificate expires on (\d{4}-\d{2}-\d{2})\.$/, m=>"यो साइटको प्रमाणपत्रको म्याद "+m[1]+" मा सकिन्छ।"],
+];
+/* ---------- translations for the message check, score breakdown, share and community list ---------- */
+const NE_EXTRA = {
+ "Asks for a code or PIN": "कोड वा PIN माग्छ",
+ "Real companies never ask you to send, read out or reply with a one-time code (OTP) or PIN. Scammers use it to take over your account or your money.": "असली कम्पनीले एकपटके कोड (OTP) वा PIN पठाउन, पढेर सुनाउन वा जवाफमा लेख्न कहिल्यै भन्दैन। ठगहरूले यसबाट तपाईंको खाता वा पैसा कब्जा गर्छन्।",
+ "Promises a prize or free money": "इनाम वा निःशुल्क पैसाको वाचा गर्छ",
+ "Messages that say you won something you never entered are almost always scams. They want your details or a small “fee” first.": "तपाईंले भाग नलिएको प्रतियोगिता जित्नुभयो भन्ने मेसेज प्रायः ठगी हुन्छ। उनीहरूले पहिले तपाईंको विवरण वा सानो “शुल्क” माग्छन्।",
+ "Asks you to install an app or share your screen": "एप इन्स्टल गर्न वा स्क्रिन सेयर गर्न भन्छ",
+ "Scammers ask you to install a “support” app (or an unknown APK file) to take control of your phone or see your banking.": "ठगहरूले तपाईंको फोन नियन्त्रण गर्न वा बैंकिङ हेर्न “सपोर्ट” एप (वा अज्ञात APK फाइल) इन्स्टल गर्न लगाउँछन्।",
+ "Asks for a fee, gift cards or crypto": "शुल्क, गिफ्ट कार्ड वा क्रिप्टो माग्छ",
+ "A “processing” or “customs” fee, gift-card codes or cryptocurrency is a classic way to be paid by a scam victim and can't be taken back.": "“प्रोसेसिङ” वा “भन्सार” शुल्क, गिफ्ट कार्डको कोड वा क्रिप्टोकरेन्सी ठगहरूले पैसा लिने पुरानो तरिका हो, र यो फिर्ता लिन सकिँदैन।",
+ "Threatens to block or close your account": "खाता ब्लक वा बन्द गर्ने धम्की दिन्छ",
+ "Scammers say your account will be blocked or that there was “unusual activity” so you panic and act before thinking.": "ठगहरूले तपाईंको खाता ब्लक हुन्छ वा “असामान्य गतिविधि” भयो भन्छन्, ताकि तपाईं डराएर नसोची कदम चालून्।",
+ "Asks you to verify or update your details": "विवरण प्रमाणित वा अपडेट गर्न भन्छ",
+ "Real banks and wallets rarely ask you to “verify” or “update KYC” through a link in a text message. Open the official app yourself instead.": "असली बैंक र वालेटले मेसेजको लिङ्कबाट “प्रमाणित” वा “KYC अपडेट” गर्न विरलै भन्छन्। बरु आधिकारिक एप आफैँ खोल्नुहोस्।",
+ "Pressures you to act fast": "छिटो कदम चाल्न दबाब दिन्छ",
+ "Urgent deadlines are used to stop you from thinking or asking someone you trust.": "हतार देखाउने म्याद तपाईंलाई सोच्न वा भरोसाको कसैसँग सोध्न नदिन प्रयोग गरिन्छ।",
+ "Claims to be police, a court or tax office": "प्रहरी, अदालत वा कर कार्यालय भएको दाबी गर्छ",
+ "Scammers pretend to be an authority and threaten arrest or fines. Real authorities do not demand money or codes by message.": "ठगहरू अधिकारीको नक्कल गरेर पक्राउ वा जरिवानाको धम्की दिन्छन्। असली निकायले मेसेजबाट पैसा वा कोड माग्दैन।",
+ "Parcel message with a link": "लिङ्कसहितको पार्सल मेसेज",
+ "“Your parcel couldn't be delivered” texts with a link are a very common scam. Check the courier's official app or site instead.": "“तपाईंको पार्सल डेलिभर हुन सकेन” भन्ने लिङ्कसहितका मेसेज धेरै चल्ने ठगी हुन्। बरु कुरियरको आधिकारिक एप वा साइट हेर्नुहोस्।",
+ "A link in this message looks dangerous": "यो मेसेजको एउटा लिङ्क खतरनाक देखिन्छ",
+ "One of the links in the text shows strong signs of a fake site. Check it below before doing anything.": "पाठमा भएको एउटा लिङ्कले नक्कली साइटका बलिया सङ्केत देखाउँछ। केही गर्नुअघि तल जाँच्नुहोस्।",
+ "A link in this message looks suspicious": "यो मेसेजको एउटा लिङ्क शङ्कास्पद देखिन्छ",
+ "One of the links in the text has warning signs. Check it below.": "पाठमा भएको एउटा लिङ्कमा खतराका सङ्केत छन्। तल जाँच्नुहोस्।",
+ "Names a company, but the link goes somewhere else": "कम्पनीको नाम लिन्छ, तर लिङ्क अन्तै जान्छ",
+ "The sender's email address looks fake": "पठाउनेको इमेल ठेगाना नक्कली देखिन्छ",
+ "The address imitates a trusted name. Don't reply, and don't click anything in the message.": "यो ठेगानाले भरोसायोग्य नामको नक्कल गर्छ। जवाफ नदिनुहोस्, र मेसेजमा केही पनि क्लिक नगर्नुहोस्।",
+ "The sender's email address looks odd": "पठाउनेको इमेल ठेगाना अनौठो देखिन्छ",
+ "The address has warning signs. Check who it really is before replying.": "यो ठेगानामा खतराका सङ्केत छन्। जवाफ दिनुअघि साँच्चै को हो जाँच्नुहोस्।",
+ "The sender's name and address don't match": "पठाउनेको नाम र ठेगाना मिल्दैनन्",
+ "An official-sounding sender uses a free email address": "आधिकारिक सुनिने पठाउनेले निःशुल्क इमेल ठेगाना प्रयोग गरेको छ",
+ "Real companies write from their own domain, not from a free address like Gmail or Yahoo.": "असली कम्पनीले आफ्नै डोमेनबाट लेख्छन्, Gmail वा Yahoo जस्ता निःशुल्क ठेगानाबाट होइन।",
+ "Message check": "मेसेज जाँच",
+ "No scam wording found": "ठगीका शब्द फेला परेनन्",
+ "This message looks suspicious": "यो मेसेज शङ्कास्पद देखिन्छ",
+ "This looks like a scam message": "यो ठगी मेसेज जस्तो देखिन्छ",
+ "No tool can be sure. If the message asks for money, codes or passwords, treat it as suspicious.": "कुनै टूलले पक्का भन्न सक्दैन। मेसेजले पैसा, कोड वा पासवर्ड माग्छ भने त्यसलाई शङ्कास्पद मान्नुहोस्।",
+ "Don't reply, don't click, and don't share codes. Contact the company using an app or number you already trust.": "जवाफ नदिनुहोस्, क्लिक नगर्नुहोस्, र कोड सेयर नगर्नुहोस्। पहिल्यैदेखि भरोसा गर्ने एप वा नम्बरबाट कम्पनीलाई सम्पर्क गर्नुहोस्।",
+ "Don't reply, don't click, and never share a code or PIN. Delete the message and block the sender. If you already responded, see the help page below.": "जवाफ नदिनुहोस्, क्लिक नगर्नुहोस्, र कोड वा PIN कहिल्यै सेयर नगर्नुहोस्। मेसेज मेटाएर पठाउनेलाई ब्लक गर्नुहोस्। पहिल्यै जवाफ दिइसकेको भए तलको सहायता पेज हेर्नुहोस्।",
+ "The message text is checked only on your device and is never sent. A link is sent to our server only when you check it.": "मेसेजको पाठ तपाईंको डिभाइसमै जाँचिन्छ र कहिल्यै पठाइँदैन। लिङ्क जाँच्दा मात्र त्यो हाम्रो सर्भरमा पठाइन्छ।",
+ "I already clicked it. What do I do?": "मैले क्लिक गरिसकेँ। अब के गर्ने?",
+ "I already clicked a link": "मैले लिङ्क क्लिक गरिसकेँ",
+ "Why this score?": "यो स्कोर किन?",
+ "Total (maximum 100)": "जम्मा (अधिकतम 100)",
+ "Any single “danger” finding makes the result “Likely dangerous”, whatever the total.": "कुनै एउटै “खतरा” सङ्केत भए पनि जम्मा जतिसुकै भए पनि नतिजा “सम्भवतः खतरनाक” हुन्छ।",
+ "Share this result": "यो नतिजा सेयर गर्नुहोस्",
+ "Picture saved. You can send it to family or friends.": "तस्बिर सेभ भयो। तपाईंले यसलाई परिवार वा साथीलाई पठाउन सक्नुहुन्छ।",
+ "Recently reported by the community": "समुदायले हालै रिपोर्ट गरेका साइट",
+ "Shown only when 3 or more different people reported the same site in the last 30 days. Always double-check before trusting a list.": "पछिल्ला 30 दिनमा 3 वा बढी फरक व्यक्तिले एउटै साइट रिपोर्ट गरेको अवस्थामा मात्र देखाइन्छ। कुनै पनि सूचीमा भरोसा गर्नुअघि दोहोर्‍याएर जाँच्नुहोस्।",
+ "reports": "रिपोर्ट",
+ "Website": "वेबसाइट",
+ "No warning signs found in this sender address.": "यो पठाउनेको ठेगानामा खतराका सङ्केत फेला परेनन्।"
+};
+const JA_EXTRA = {
+ "Asks for a code or PIN": "コードや暗証番号を求めています",
+ "Real companies never ask you to send, read out or reply with a one-time code (OTP) or PIN. Scammers use it to take over your account or your money.": "本物の会社が、ワンタイムパスワード（OTP）や暗証番号の送信・読み上げ・返信を求めることはありません。詐欺師はこれでアカウントやお金を乗っ取ります。",
+ "Promises a prize or free money": "賞品や無料のお金を約束しています",
+ "Messages that say you won something you never entered are almost always scams. They want your details or a small “fee” first.": "応募していない懸賞に当選したというメッセージは、ほぼ詐欺です。まず個人情報や少額の「手数料」を求められます。",
+ "Asks you to install an app or share your screen": "アプリのインストールや画面共有を求めています",
+ "Scammers ask you to install a “support” app (or an unknown APK file) to take control of your phone or see your banking.": "詐欺師は、スマホを遠隔操作したりネットバンキングを見たりするために、「サポート」アプリ（や不明なAPKファイル）のインストールを求めます。",
+ "Asks for a fee, gift cards or crypto": "手数料、ギフトカード、暗号資産を求めています",
+ "A “processing” or “customs” fee, gift-card codes or cryptocurrency is a classic way to be paid by a scam victim and can't be taken back.": "「手続き」や「関税」の手数料、ギフトカードのコード、暗号資産は、詐欺で支払わせる典型的な手口で、取り戻すことができません。",
+ "Threatens to block or close your account": "アカウントの停止や閉鎖をほのめかしています",
+ "Scammers say your account will be blocked or that there was “unusual activity” so you panic and act before thinking.": "詐欺師は「アカウントが停止される」「不審な動きがあった」と言って、あわてさせ、考える前に行動させようとします。",
+ "Asks you to verify or update your details": "情報の確認・更新を求めています",
+ "Real banks and wallets rarely ask you to “verify” or “update KYC” through a link in a text message. Open the official app yourself instead.": "本物の銀行や決済サービスが、メッセージ内のリンクから「本人確認」や「KYC更新」を求めることはまれです。公式アプリを自分で開いてください。",
+ "Pressures you to act fast": "急ぐよう圧力をかけています",
+ "Urgent deadlines are used to stop you from thinking or asking someone you trust.": "期限を急がせるのは、あなたが考えたり、信頼できる人に相談したりするのを防ぐためです。",
+ "Claims to be police, a court or tax office": "警察・裁判所・税務署を名乗っています",
+ "Scammers pretend to be an authority and threaten arrest or fines. Real authorities do not demand money or codes by message.": "詐欺師は公的機関を装い、逮捕や罰金をちらつかせます。本物の機関がメッセージでお金やコードを求めることはありません。",
+ "Parcel message with a link": "リンク付きの宅配便メッセージ",
+ "“Your parcel couldn't be delivered” texts with a link are a very common scam. Check the courier's official app or site instead.": "「荷物をお届けできませんでした」というリンク付きメッセージは、非常によくある詐欺です。代わりに配送会社の公式アプリやサイトを確認してください。",
+ "A link in this message looks dangerous": "このメッセージ内のリンクが危険そうです",
+ "One of the links in the text shows strong signs of a fake site. Check it below before doing anything.": "本文中のリンクの1つに、偽サイトの強い兆候があります。何かする前に、下で確認してください。",
+ "A link in this message looks suspicious": "このメッセージ内のリンクが怪しいです",
+ "One of the links in the text has warning signs. Check it below.": "本文中のリンクの1つに危険な兆候があります。下で確認してください。",
+ "Names a company, but the link goes somewhere else": "企業名を挙げていますが、リンクは別の場所に向かいます",
+ "The sender's email address looks fake": "送信者のメールアドレスが偽物のようです",
+ "The address imitates a trusted name. Don't reply, and don't click anything in the message.": "このアドレスは信頼できる名前をまねています。返信せず、メッセージ内の何もクリックしないでください。",
+ "The sender's email address looks odd": "送信者のメールアドレスが不自然です",
+ "The address has warning signs. Check who it really is before replying.": "このアドレスには危険な兆候があります。返信する前に、本当に誰からか確認してください。",
+ "The sender's name and address don't match": "送信者の名前とアドレスが一致しません",
+ "An official-sounding sender uses a free email address": "公式を思わせる送信者が無料のメールアドレスを使っています",
+ "Real companies write from their own domain, not from a free address like Gmail or Yahoo.": "本物の会社は、GmailやYahooのような無料アドレスではなく、自社のドメインからメールを送ります。",
+ "Message check": "メッセージの確認",
+ "No scam wording found": "詐欺らしい表現は見つかりませんでした",
+ "This message looks suspicious": "このメッセージは怪しいです",
+ "This looks like a scam message": "詐欺メッセージの可能性が高いです",
+ "No tool can be sure. If the message asks for money, codes or passwords, treat it as suspicious.": "確実だと言えるツールはありません。お金・コード・パスワードを求めるメッセージは、怪しいものとして扱ってください。",
+ "Don't reply, don't click, and don't share codes. Contact the company using an app or number you already trust.": "返信せず、クリックせず、コードを教えないでください。すでに信頼している公式アプリや電話番号から会社に連絡してください。",
+ "Don't reply, don't click, and never share a code or PIN. Delete the message and block the sender. If you already responded, see the help page below.": "返信せず、クリックせず、コードや暗証番号は絶対に教えないでください。メッセージを削除し、送信者をブロックしてください。すでに返信してしまった場合は、下のヘルプページをご覧ください。",
+ "The message text is checked only on your device and is never sent. A link is sent to our server only when you check it.": "メッセージの本文はお使いの端末上でのみ確認され、送信されることはありません。リンクは、確認を押したときにだけ当サーバーに送信されます。",
+ "I already clicked it. What do I do?": "もうクリックしてしまいました。どうすればいいですか？",
+ "I already clicked a link": "リンクをクリックしてしまった",
+ "Why this score?": "このスコアの理由",
+ "Total (maximum 100)": "合計（最大100）",
+ "Any single “danger” finding makes the result “Likely dangerous”, whatever the total.": "「危険」と判定された項目が1つでもあれば、合計点に関係なく「危険な可能性が高いです」と表示されます。",
+ "Share this result": "この結果を共有",
+ "Picture saved. You can send it to family or friends.": "画像を保存しました。家族や友だちに送れます。",
+ "Recently reported by the community": "最近コミュニティから報告されたサイト",
+ "Shown only when 3 or more different people reported the same site in the last 30 days. Always double-check before trusting a list.": "過去30日間に3人以上の別々の人が同じサイトを報告した場合にのみ表示されます。リストを信頼する前に、必ずご自身でも確認してください。",
+ "reports": "件の報告",
+ "Website": "ウェブサイト",
+ "No warning signs found in this sender address.": "この送信者アドレスに危険な兆候は見つかりませんでした。"
+};
+Object.assign(NE_BUILTIN, NE_EXTRA); Object.assign(JA_BUILTIN, JA_EXTRA);
+NE_PATTERNS.push(...[
+ [/^The message mentions “(.+)”, yet none of its links lead to that company's own website\.$/, m=>"मेसेजमा “"+m[1]+"” को उल्लेख छ, तर यसका कुनै पनि लिङ्क त्यस कम्पनीको आफ्नै वेबसाइटमा जाँदैनन्।"],
+ [/^The name says “(.+)” but the address belongs to another site\. Anyone can type any display name\.$/, m=>"नाममा “"+m[1]+"” लेखिएको छ, तर ठेगाना अर्कै साइटको हो। जसले पनि जुनसुकै देखिने नाम लेख्न सक्छ।"]
+]);
+JA_PATTERNS.push(...[
+ [/^The message mentions “(.+)”, yet none of its links lead to that company's own website\.$/, m=>"メッセージには「"+m[1]+"」とありますが、リンクはいずれもその会社の公式サイトに向かっていません。"],
+ [/^The name says “(.+)” but the address belongs to another site\. Anyone can type any display name\.$/, m=>"名前には「"+m[1]+"」とありますが、アドレスは別のサイトのものです。表示名は誰でも自由に書けます。"]
+]);
+
+const PATTERNS={ja:JA_PATTERNS,ne:NE_PATTERNS};
+const BUILTIN={ne:NE_BUILTIN,ja:JA_BUILTIN};
+function fromPatterns(code,s){
+  for(const [re,fn] of (PATTERNS[code]||[])){const m=s.match(re); if(m) return fn(m);}
+  return null;
+}
+
+let currentLang="en";
+const cache={}; // {lang: {englishText: translated}}
+
+/* build language list UI */
+const listEl=document.getElementById("langList");
+function buildLangList(filter=""){
+  listEl.innerHTML="";
+  const f=filter.toLowerCase();
+  const MAIN=["en","ne","ja"];
+  const matches=LANGS.filter(l=>!f||l[1].toLowerCase().includes(f)||l[2].toLowerCase().includes(f)||l[0].includes(f));
+  const ordered=[...MAIN.map(c=>matches.find(l=>l[0]===c)).filter(Boolean),...matches.filter(l=>!MAIN.includes(l[0]))];
+  let sepDone=false;
+  ordered.forEach(([code,en,native])=>{
+    const main=MAIN.includes(code);
+    if(!main&&!sepDone){ sepDone=true; const s=document.createElement("div"); s.className="lang-sep"; s.textContent="Other languages — machine translated (Google Translate), may be imperfect"; listEl.appendChild(s); }
+    const b=document.createElement("button");
+    b.className="lang-item"+(code===currentLang?" active":"");
+    b.innerHTML="<span>"+(main?"★ ":"")+en+"</span><small>"+native+"</small>";
+    b.addEventListener("click",()=>{closePanel();setLanguage(code,en);});
+    listEl.appendChild(b);
+  });
+}
+buildLangList();
+
+const panel=document.getElementById("langPanel"),lbtn=document.getElementById("langBtn");
+function openPanel(){panel.classList.add("open");lbtn.setAttribute("aria-expanded","true");document.getElementById("langSearch").focus();}
+function closePanel(){panel.classList.remove("open");lbtn.setAttribute("aria-expanded","false");}
+lbtn.addEventListener("click",e=>{e.stopPropagation();panel.classList.contains("open")?closePanel():openPanel();});
+document.addEventListener("click",e=>{if(!panel.contains(e.target)&&e.target!==lbtn)closePanel();});
+document.getElementById("langSearch").addEventListener("input",e=>buildLangList(e.target.value));
+
+/* mark translatable text: store English original once */
+function captureStrings(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    if(el.dataset.en===undefined) el.dataset.en=el.textContent;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    if(el.dataset.enPh===undefined) el.dataset.enPh=el.getAttribute("placeholder")||"";
+  });
+}
+
+/* ---------- translation engine ----------
+   Real, key-less machine translation that works from any page with internet:
+   1) Google Translate web endpoint  2) MyMemory (fallback).
+   Strings are fetched in parallel, retried, cached in localStorage, and a failed
+   string simply stays English instead of breaking the whole page. */
+async function fetchJSON(url,ms=9000){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),ms);
+  try{
+    const r=await fetch(url,{signal:ctl.signal});
+    if(!r.ok) throw new Error("http "+r.status);
+    return await r.json();
+  }finally{clearTimeout(t);}
+}
+async function viaGoogle(s,code){
+  const j=await fetchJSON("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(code)+"&dt=t&q="+encodeURIComponent(s));
+  const out=(j[0]||[]).map(seg=>seg[0]||"").join("");
+  if(!out.trim()) throw new Error("empty");
+  return out;
+}
+async function viaMyMemory(s,code){
+  if(s.length>450) throw new Error("too long");
+  const j=await fetchJSON("https://api.mymemory.translated.net/get?q="+encodeURIComponent(s)+"&langpair=en|"+encodeURIComponent(code));
+  const out=j&&j.responseData&&j.responseData.translatedText;
+  if(!out||j.responseStatus!==200||/MYMEMORY WARNING/i.test(out)) throw new Error("mymemory");
+  return out;
+}
+async function translateOne(s,code){
+  for(let attempt=0;attempt<2;attempt++){
+    try{ return await viaGoogle(s,code); }catch(_){ await new Promise(r=>setTimeout(r,250*(attempt+1))); }
+  }
+  try{ return await viaMyMemory(s,code); }catch(_){ return null; }
+}
+/* translate many strings with limited parallelism; result[i] is null where it failed */
+async function translateBatch(strings,code,onProgress){
+  const out=new Array(strings.length).fill(null); let next=0, done=0;
+  const worker=async()=>{
+    while(next<strings.length){
+      const i=next++;
+      out[i]=strings[i].trim()?await translateOne(strings[i],code):strings[i];
+      done++; if(onProgress)onProgress(done,strings.length);
+    }
+  };
+  await Promise.all(Array.from({length:Math.min(6,strings.length)},worker));
+  return out;
+}
+/* persistent cache (per language) so repeat visits are instant and offline-friendly */
+function loadCache(code){try{return JSON.parse(localStorage.getItem("sl_tr_"+code)||"{}");}catch(_){return {};}}
+function saveCache(code){try{localStorage.setItem("sl_tr_"+code,JSON.stringify(cache[code]));}catch(_){}}
+
+let translating=false, pendingLang=null;
+const PAGE_META={
+  en:{t:"SafeLink — Check if a link is safe before you click",d:"Paste a link or scan a QR code. SafeLink checks look-alike names, redirects, domain age, security certificates and scam databases, and explains the result in plain words. Free. English, 日本語, नेपाली."},
+  ne:{t:"SafeLink — क्लिक गर्नुअघि लिङ्क सुरक्षित छ कि छैन जाँच्नुहोस्",d:"लिङ्क टाँस्नुहोस् वा QR कोड स्क्यान गर्नुहोस्। SafeLink ले मिल्दोजुल्दो नाम, रिडाइरेक्ट, डोमेनको उमेर, सुरक्षा प्रमाणपत्र र ठगी डाटाबेस जाँचेर सजिलो भाषामा नतिजा बुझाउँछ। निःशुल्क।"},
+  ja:{t:"SafeLink — クリックする前にリンクの安全性を確認",d:"リンクを貼り付けるかQRコードをスキャンするだけ。そっくりな名前、リダイレクト、ドメインの登録からの経過年数、セキュリティ証明書、詐欺データベースを確認し、わかりやすい言葉で結果を説明します。無料。"}
+};
+function applyPageMeta(code){
+  const m=PAGE_META[code]||PAGE_META.en;
+  document.title=m.t;
+  const el=document.querySelector('meta[name="description"]'); if(el) el.setAttribute("content",m.d);
+}
+/* English, Japanese and Nepali have their own address (/en/, /ja/, /ne/); machine-translated languages stay on / */
+function syncAddress(code){
+  if(!/^https?:$/.test(location.protocol)||!/^\/((en|ja|ne)\/(index\.html)?)?$/.test(location.pathname)) return;
+  const want=PAGE_META[code]?"/"+code+"/":"/";
+  if(location.pathname!==want&&!(code==="en"&&location.pathname==="/")) try{window.history.replaceState(null,"",want);}catch(_){}
+}
+const GUIDES={ja:"📩 このSMSは詐欺？ やさしい日本語のガイドを読む →",ne:"📩 यो SMS ठगी हो? नेपाली गाइड पढ्नुहोस् →"};
+function showGuideCard(code){
+  const a=document.getElementById("guideCard"); a.hidden=!GUIDES[code];
+  if(GUIDES[code]){ a.href="/"+code+"/sms-scam"; a.textContent=GUIDES[code]; a.lang=code; }
+}
+async function setLanguage(code,enName){
+  captureStrings();
+  currentLang=code;
+  applyPageMeta(code);
+  syncAddress(code); showGuideCard(code);
+  try{localStorage.setItem("sl_lang",code);}catch(_){}
+  document.getElementById("langLabel").textContent=enName;
+  document.documentElement.dir=RTL.has(code)?"rtl":"ltr";
+  document.documentElement.lang=code;
+  buildLangList(document.getElementById("langSearch").value);
+
+  if(code==="en"){
+    document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=el.dataset.en);
+    document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.setAttribute("placeholder",el.dataset.enPh));
+    return;
+  }
+  cache[code]=cache[code]||loadCache(code);
+  if(BUILTIN[code]){ Object.assign(cache[code],BUILTIN[code]); }
+  const needs=s=>{ if(cache[code][s]!==undefined) return false; const t=fromPatterns(code,s); if(t){cache[code][s]=t;return false;} return true; };
+  // gather unique English strings not yet cached
+  const nodes=[...document.querySelectorAll("[data-i18n]")];
+  const phNodes=[...document.querySelectorAll("[data-i18n-ph]")];
+  const need=new Set();
+  nodes.forEach(el=>{const s=el.dataset.en;if(s&&s.trim()&&needs(s))need.add(s);});
+  phNodes.forEach(el=>{const s=el.dataset.enPh;if(s&&s.trim()&&needs(s))need.add(s);});
+  const list=[...need];
+
+  const apply=()=>{
+    nodes.forEach(el=>{const s=el.dataset.en;if(s&&cache[code][s])el.textContent=cache[code][s];});
+    phNodes.forEach(el=>{const s=el.dataset.enPh;if(s&&cache[code][s])el.setAttribute("placeholder",cache[code][s]);});
+  };
+  apply();                              // built-in / cached text appears at once
+  if(list.length===0) return;
+
+  if(translating){pendingLang=[code,enName];return;}
+  translating=true;
+  toast('<span class="spin"></span>Translating to '+enName+"\u2026",true);
+  try{
+    const tr=await translateBatch(list,code,(d,n)=>toast('<span class="spin"></span>Translating to '+enName+" ("+d+"/"+n+")\u2026",true));
+    const ok=tr.filter(x=>x!==null).length;
+    list.forEach((str,i)=>{ if(tr[i]!==null) cache[code][str]=tr[i]; });
+    if(ok===0) throw new Error("offline");
+    saveCache(code);
+    apply();
+    if(ok<list.length){ toast("Some text couldn't be translated and is shown in English.",false); }
+    else hideToast();
+  }catch(err){
+    // nothing could be translated (offline / blocked): revert to English (text, label, direction)
+    currentLang="en";document.getElementById("langLabel").textContent="English";
+    document.documentElement.dir="ltr";document.documentElement.lang="en";buildLangList();
+    document.querySelectorAll("[data-i18n]").forEach(el=>{if(el.dataset.en!==undefined)el.textContent=el.dataset.en;});
+    document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.setAttribute("placeholder",el.dataset.enPh));
+    toast("Translation needs an internet connection. Showing English.",false);
+  }finally{
+    translating=false;
+    // user picked another language while this one was loading: honour the latest choice
+    if(pendingLang){const [c,n]=pendingLang;pendingLang=null;if(c===currentLang)setLanguage(c,n);}
+  }
+}
+function reapplyLang(){ if(currentLang!=="en"){ const l=LANGS.find(x=>x[0]===currentLang); if(l) setLanguage(currentLang,l[1]); } }
+
+/* toast */
+const toastEl=document.getElementById("toast");
+function toast(html,persist){toastEl.innerHTML=html;toastEl.classList.add("show");if(!persist)setTimeout(hideToast,2400);}
+function hideToast(){toastEl.classList.remove("show");}
+
+/* ---------- QR code scanner (everything stays on the device; decoding by jsQR) ---------- */
+const qrBtn=document.getElementById("qrBtn"), qrPanel=document.getElementById("qrPanel"),
+      qrView=document.getElementById("qrView"), qrVideo=document.getElementById("qrVideo"), qrFile=document.getElementById("qrFile");
+const qrCanvas=document.createElement("canvas"), qrCtx=qrCanvas.getContext("2d",{willReadFrequently:true});
+let qrStream=null, qrTimer=0;
+
+function decodeFrame(src,w,h){
+  qrCanvas.width=w; qrCanvas.height=h;
+  qrCtx.drawImage(src,0,0,w,h);
+  const d=qrCtx.getImageData(0,0,w,h);
+  const r=window.jsQR&&window.jsQR(d.data,w,h,{inversionAttempts:"attemptBoth"});
+  return r&&r.data?r.data:null;
+}
+function stopCamera(){
+  clearTimeout(qrTimer); qrTimer=0;
+  if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null;}
+  qrVideo.srcObject=null; qrView.hidden=true;
+}
+function openQR(){qrPanel.hidden=false;qrBtn.setAttribute("aria-expanded","true");}
+function closeQR(){stopCamera();qrPanel.hidden=true;qrBtn.setAttribute("aria-expanded","false");}
+function qrProblem(msg){setHint(msg);reapplyLang();}
+
+/* a decoded QR code: check it if it is a web link, otherwise explain */
+function onQR(text){
+  closeQR();
+  const t=text.trim();
+  const isLink=/^(https?:\/\/|(javascript|data|vbscript|ftp|file|blob):)/i.test(t)||/^[a-z0-9-]+(\.[a-z0-9-]+)+(:\d+)?([\/?#]\S*)?$/i.test(t);
+  if(!isLink){
+    checkSeq++;                                                     // cancel any check still running
+    document.getElementById("result").classList.remove("show");   // don't leave an old verdict on screen
+    qrProblem("This QR code doesn't contain a web link, so there's nothing to check.");return;
+  }
+  document.getElementById("url").value=t;
+  runCheck();
+}
+
+async function startCamera(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    qrProblem("Camera isn't available in this browser. Try uploading a photo of the QR code instead.");return;
+  }
+  stopCamera();
+  try{
+    qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+  }catch(_){
+    qrProblem("Couldn't open the camera. Allow camera access, or upload a photo of the QR code instead.");return;
+  }
+  setHint("");
+  qrVideo.srcObject=qrStream; qrView.hidden=false;
+  try{await qrVideo.play();}catch(_){}
+  scanLoop();
+}
+function scanLoop(){
+  if(!qrStream) return;
+  if(qrVideo.readyState>=2&&qrVideo.videoWidth){
+    const sc=Math.min(1,640/qrVideo.videoWidth);
+    const text=decodeFrame(qrVideo,Math.round(qrVideo.videoWidth*sc),Math.round(qrVideo.videoHeight*sc));
+    if(text){onQR(text);return;}
+  }
+  qrTimer=setTimeout(scanLoop,150);
+}
+
+async function scanImageFile(file){
+  let bmp;
+  try{bmp=await createImageBitmap(file);}
+  catch(_){qrProblem("That file couldn't be read as an image.");return;}
+  let text=null;
+  for(const max of [1200,700,2000]){   // photos decode best at different sizes
+    const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    text=decodeFrame(bmp,Math.max(1,Math.round(bmp.width*sc)),Math.max(1,Math.round(bmp.height*sc)));
+    if(text) break;
+  }
+  if(bmp.close) bmp.close();
+  if(text) onQR(text); else qrProblem("No QR code found in that image. Try a clearer, closer photo.");
+}
+
+qrBtn.addEventListener("click",()=>qrPanel.hidden?openQR():closeQR());
+document.getElementById("qrClose").addEventListener("click",closeQR);
+document.getElementById("qrCam").addEventListener("click",startCamera);
+document.getElementById("qrUpload").addEventListener("click",()=>qrFile.click());
+qrFile.addEventListener("change",()=>{const f=qrFile.files&&qrFile.files[0];qrFile.value="";if(f)scanImageFile(f);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!qrPanel.hidden)closeQR();});
+
+/* ---------- safe preview (a screenshot taken by our server; nothing from the site runs on your device) ---------- */
+const pvBox=document.getElementById("pvBox"), pvBody=document.getElementById("pvBody");
+let pvSeq=0;
+function pvSay(msg,cls,spin){
+  pvBody.textContent="";
+  const p=document.createElement("p"); p.className="pv-msg"+(cls?" "+cls:"");
+  if(spin){const s=document.createElement("span"); s.className="spin"; p.appendChild(s);}
+  const t=document.createElement("span"); t.setAttribute("data-i18n",""); t.dataset.en=msg; t.textContent=msg; p.appendChild(t);
+  pvBody.appendChild(p); reapplyLang();
+}
+function hidePreview(){ pvSeq++; pvBox.hidden=true; pvBody.textContent=""; }
+/* new previews need the bot check; cached ones come back straight away */
+let pvWidget=null;
+async function askHuman(url,my){
+  const ok=await loadTurnstile();
+  if(my!==pvSeq) return;
+  if(!ok||!window.turnstile){ pvSay("Preview isn't available right now. Please try again later.","err"); return; }
+  pvSay("Please confirm you're a person to see the preview.","");
+  const holder=document.createElement("div"); pvBody.appendChild(holder);
+  /* no turnstile.ready() here: it throws when api.js is loaded async; loadTurnstile() has already waited for the script */
+  const failed=()=>{ if(my===pvSeq) pvSay("Preview isn't available right now. Please try again later.","err"); };
+  try{ pvWidget=window.turnstile.render(holder,{sitekey:TURNSTILE_SITE_KEY,callback:t=>{ if(my===pvSeq) showPreview(url,t); },"error-callback":failed}); }
+  catch(_){ failed(); }
+}
+async function showPreview(url,token){
+  const my=++pvSeq;
+  if(pvWidget!==null&&window.turnstile){ try{window.turnstile.remove(pvWidget);}catch(_){} pvWidget=null; }
+  pvBox.hidden=false; pvSay("Taking a preview\u2026","",true);
+  pvBox.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+  try{
+    const res=await fetch("/api/preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:url.replace(/[?#].*$/,""),token}),signal:AbortSignal.timeout(45000)});
+    if(my!==pvSeq) return;
+    if(res.status===403&&!token){ askHuman(url,my); return; }
+    if(res.status===429||res.status===503){ pvSay("Preview isn't available right now. Please try again later.","err"); return; }
+    if(res.status===400){ pvSay("This link can't be previewed.","err"); return; }
+    if(!res.ok){ pvSay("Couldn't take a preview. The site may be offline or may block our server.","err"); return; }
+    const j=await res.json();
+    if(my!==pvSeq) return;
+    if(!j.image||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(j.image)){ pvSay("Couldn't take a preview. The site may be offline or may block our server.","err"); return; }
+    pvBody.textContent="";
+    const img=document.createElement("img"); img.className="pv-img"; img.alt="Screenshot of the page"; img.src=j.image;
+    const cap=document.createElement("p"); cap.className="pv-cap"; cap.setAttribute("data-i18n","");
+    cap.dataset.en="A screenshot taken by our server. Nothing from this site ran on your device. The page may look different when opened normally.";
+    cap.textContent=cap.dataset.en;
+    pvBody.append(img,cap); reapplyLang();
+  }catch(_){ if(my===pvSeq) pvSay("Couldn't take a preview. The site may be offline or may block our server.","err"); }
+}
+document.getElementById("pvClose").addEventListener("click",hidePreview);
+document.getElementById("result").addEventListener("click",e=>{
+  if(e.target.closest("[data-preview]")){ const u=document.getElementById("url").value.trim(); if(u) showPreview(u); }
+});
+
+/* ---------- Report a scam ---------- */
+/* Cloudflare Turnstile *site* key (public by design; the secret lives only on the Worker). Only used on the live hostname,
+   so local development works without the bot check. */
+const TURNSTILE_SITE_KEY=location.hostname==="safelink.rajanrimal.com.np"?"0x4AAAAAAGGZP_6h-Eevc72U":"";
+const rpBox=document.getElementById("reportBox"), rpForm=document.getElementById("rpForm"), rpMsg=document.getElementById("rpMsg"), rpSend=document.getElementById("rpSend");
+let rpToken="", rpWidget=null, rpScriptLoading=null;
+
+function rpSay(kind,msg){ rpMsg.className="rp-msg "+(kind||""); rpMsg.dataset.en=msg; rpMsg.textContent=msg; if(msg) reapplyLang(); }
+function loadTurnstile(){
+  if(!TURNSTILE_SITE_KEY) return Promise.resolve(false);
+  if(window.turnstile) return Promise.resolve(true);
+  if(!rpScriptLoading) rpScriptLoading=new Promise(res=>{
+    const s=document.createElement("script");
+    s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async=true;
+    s.onload=()=>res(true); s.onerror=()=>res(false); document.head.appendChild(s);
+  });
+  return rpScriptLoading;
+}
+async function openReport(url){
+  rpBox.hidden=false; rpSay("","");
+  document.getElementById("rpUrl").value=url||"";
+  rpBox.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+  captureStrings(); reapplyLang();
+  document.getElementById(url?"rpCat":"rpUrl").focus();
+  if(await loadTurnstile()&&window.turnstile){
+    const box=document.getElementById("rpTurnstile");
+    if(rpWidget===null) rpWidget=window.turnstile.render(box,{sitekey:TURNSTILE_SITE_KEY,callback:t=>{rpToken=t;},"expired-callback":()=>{rpToken="";}});
+    else window.turnstile.reset(rpWidget);
+    rpToken="";
+  }
+}
+function closeReport(){ rpBox.hidden=true; }
+
+rpForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const url=document.getElementById("rpUrl").value.trim();
+  if(!url){ rpSay("err","Please enter a valid web link to report."); return; }
+  if(TURNSTILE_SITE_KEY&&!rpToken){ rpSay("err","Please complete the verification first."); return; }
+  rpSend.disabled=true; rpSay("","");
+  try{
+    const res=await fetch("/api/report",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(15000),body:JSON.stringify({
+      url, category:document.getElementById("rpCat").value, note:document.getElementById("rpNote").value,
+      lang:currentLang, website:document.getElementById("rpWebsite").value, token:rpToken })});
+    if(res.ok){
+      const j=await res.json();
+      rpSay("ok", j.duplicate?"You've already reported this site recently. Thank you!":"Thank you! Your report helps protect others.");
+      document.getElementById("rpNote").value="";
+    } else if(res.status===429) rpSay("err","Too many reports right now. Please try again in a minute.");
+    else if(res.status===400) rpSay("err","Please enter a valid web link to report.");
+    else if(res.status===403) rpSay("err","Please complete the verification first.");
+    else rpSay("err","Couldn't send the report. Please try again later.");
+  }catch(_){ rpSay("err","Couldn't send the report. Please try again later."); }
+  finally{ rpSend.disabled=false; if(rpWidget!==null&&window.turnstile){window.turnstile.reset(rpWidget);rpToken="";} }
+});
+document.getElementById("rpCancel").addEventListener("click",closeReport);
+document.getElementById("footReport").addEventListener("click",()=>openReport(document.getElementById("url").value.trim()));
+document.getElementById("result").addEventListener("click",e=>{ if(e.target.closest("[data-report]")) openReport(document.getElementById("url").value.trim()); });
+
+/* ---------- several links in one message ---------- */
+const linksBox=document.getElementById("linksBox"), linksList=document.getElementById("linksList");
+function hideLinks(){ linksBox.hidden=true; linksList.textContent=""; }
+function showLinks(links){
+  linksList.textContent="";
+  const rank={danger:0,warn:1,safe:2};
+  links.map(l=>({l,r:analyze(l)})).sort((a,b)=>(a.r.error?3:rank[a.r.verdict])-(b.r.error?3:rank[b.r.verdict])).forEach(({l,r})=>{   // riskiest first
+    const li=document.createElement("li");
+    const dot=document.createElement("span"); dot.className="hdot "+(r.error?"":r.verdict);
+    const lbl=document.createElement("span"); lbl.className="links-lbl"; if(!r.error){ lbl.setAttribute("data-i18n",""); lbl.textContent=LABELS[r.verdict]; }
+    const txt=document.createElement("span"); txt.className="links-url"; txt.textContent=l; txt.title=l;
+    const b=document.createElement("button"); b.type="button"; b.className="btn small ghost"; b.setAttribute("data-i18n",""); b.textContent="Check";
+    b.addEventListener("click",()=>{ document.getElementById("url").value=l; runCheck(true); });
+    li.append(dot,lbl,txt,b); linksList.appendChild(li);
+  });
+  linksBox.hidden=false; reapplyLang();
+}
+
+/* ---------- message check panel ---------- */
+const msgBox=document.getElementById("msgBox");
+function hideMsg(){ msgBox.hidden=true; msgBox.textContent=""; }
+const MSGLABEL={safe:"No scam wording found",warn:"This message looks suspicious",danger:"This looks like a scam message"};
+const MSGADVICE={
+  safe:"No tool can be sure. If the message asks for money, codes or passwords, treat it as suspicious.",
+  warn:"Don't reply, don't click, and don't share codes. Contact the company using an app or number you already trust.",
+  danger:"Don't reply, don't click, and never share a code or PIN. Delete the message and block the sender. If you already responded, see the help page below."
+};
+function showMsg(m){
+  let h='<h2 data-i18n>Message check</h2><p class="msg-verdict" data-i18n>'+MSGLABEL[m.verdict]+'</p>';
+  for(const s of m.signals){
+    h+='<div class="finding"><div class="fdot '+s.sev+'">'+ICONS[s.sev]+'</div><div class="ftext"><div class="ft-title" data-i18n>'+escapeHtml(s.title)+'</div>'
+      +'<div class="ft-detail" data-i18n>'+escapeHtml(s.detail)+'</div>'+(s.extra?'<div class="ft-extra">'+escapeHtml(s.extra)+'</div>':'')+'</div></div>';
+  }
+  h+='<div class="advice">'+ICONS.bulb+'<div><div class="ft-title" data-i18n>What to do</div><p data-i18n>'+MSGADVICE[m.verdict]+'</p></div></div>';
+  if(m.verdict!=="safe") h+='<div class="act-row"><a href="/after-click.html" class="after-link" data-i18n>I already clicked it. What do I do?</a></div>';
+  h+='<p class="msg-note" data-i18n>The message text is checked only on your device and is never sent. A link is sent to our server only when you check it.</p>';
+  msgBox.className="msgbox "+m.verdict; msgBox.innerHTML=h; msgBox.hidden=false; reapplyLang();
+}
+/* the help page opens in the visitor's language */
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest("a.after-link, #footAfter"); if(!a) return;
+  a.href=(currentLang==="ja"||currentLang==="ne")?"/after-click.html?lang="+currentLang:"/after-click.html";
+});
+
+/* ---------- share the result as a picture (host only, never the full link) ---------- */
+function trText(s){ return currentLang==="en"?s:((cache[currentLang]&&cache[currentLang][s])||s); }
+function wrapLines(ctx,text,maxW){
+  const words=text.split(/(\s+)/), lines=[]; let cur="";
+  for(const w of words){ if(ctx.measureText(cur+w).width>maxW&&cur.trim()){ lines.push(cur.trim()); cur=w.trimStart(); } else cur+=w; }
+  if(cur.trim()) lines.push(cur.trim());
+  return lines;
+}
+async function shareResult(){
+  const r=lastResult; if(!r||r.error) return;
+  const W=1080,H=1080,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const col={safe:["#178a53","#1fb06c"],warn:["#c67c10","#e8a11e"],danger:["#c22f2f","#e04747"]}[r.verdict];
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,col[0]); g.addColorStop(1,col[1]); x.fillStyle=g; x.fillRect(0,0,W,H);
+  const font='"Space Grotesk","Inter","Hiragino Sans","Yu Gothic UI",Meiryo,"Nirmala UI",system-ui,sans-serif';
+  x.fillStyle="#fff"; x.textAlign="center"; x.textBaseline="alphabetic";
+  x.font="700 54px "+font; x.fillText("SafeLink",W/2,130);
+  x.font="700 92px "+font; let y=420;
+  for(const ln of wrapLines(x,trText(LABELS[r.verdict]),W-160)){ x.fillText(ln,W/2,y); y+=108; }
+  x.font="500 52px "+font; y+=10;
+  let hostTxt=r.host; while(x.measureText(hostTxt).width>W-160&&hostTxt.length>8) hostTxt=hostTxt.slice(0,-2);
+  if(hostTxt!==r.host) hostTxt+="…";
+  x.fillText(hostTxt,W/2,y); y+=90;
+  x.font="400 40px "+font; x.globalAlpha=.95;
+  for(const ln of wrapLines(x,trText(HEADMSG[r.verdict]),W-200).slice(0,5)){ x.fillText(ln,W/2,y); y+=56; }
+  x.globalAlpha=.9; x.font="500 38px "+font; x.fillText("safelink.rajanrimal.com.np",W/2,H-80);
+  const blob=await new Promise(res=>c.toBlob(res,"image/png")); if(!blob) return;
+  const file=new File([blob],"safelink-result.png",{type:"image/png"});
+  const text=trText(LABELS[r.verdict])+": "+r.host+" — https://safelink.rajanrimal.com.np";
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text}); return; }
+  }catch(err){ if(err&&err.name==="AbortError") return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="safelink-result.png";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("Picture saved. You can send it to family or friends.",false); reapplyLang();
+}
+document.getElementById("result").addEventListener("click",e=>{ if(e.target.closest("[data-share]")) shareResult(); });
+
+/* ---------- sites many people reported ---------- */
+(async function loadRecent(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  try{
+    const res=await fetch("/api/recent",{signal:AbortSignal.timeout(8000)}); if(!res.ok) return;
+    const j=await res.json(), items=Array.isArray(j.items)?j.items.slice(0,10):[]; if(!items.length) return;
+    const list=document.getElementById("recentList"); list.textContent="";
+    for(const it of items){
+      if(typeof it.host!=="string"||!/^[a-z0-9.\-]{3,253}$/i.test(it.host)) continue;
+      const li=document.createElement("li"), b=document.createElement("button"); b.type="button"; b.className="hist-item";
+      const dot=document.createElement("span"); dot.className="hdot warn";
+      const t=document.createElement("span"); t.className="hist-url"; t.textContent=it.host+" · "+(Number(it.n)||0);
+      const u=document.createElement("span"); u.className="links-lbl"; u.setAttribute("data-i18n",""); u.textContent="reports";
+      b.append(dot,t,u); b.addEventListener("click",()=>{document.getElementById("url").value=it.host;runCheck();window.scrollTo({top:0,behavior:"smooth"});});
+      li.appendChild(b); list.appendChild(li);
+    }
+    if(list.children.length){ document.getElementById("recentBox").hidden=false; captureStrings(); reapplyLang(); }
+  }catch(_){}
+})();
+/* multi-line pastes: browsers would glue the lines together inside a one-line box, so turn line breaks into spaces */
+document.getElementById("url").addEventListener("paste",e=>{
+  const t=(e.clipboardData&&e.clipboardData.getData("text"))||"";
+  if(!/[\r\n]/.test(t)) return;
+  e.preventDefault();
+  const el=e.target, clean=t.replace(/\s*[\r\n]+\s*/g," ").trim();
+  el.setRangeText(clean,el.selectionStart,el.selectionEnd,"end");
+});
+
+/* ---------- recent checks (stored only in this browser, host + path only) ---------- */
+const HIST_KEY="sl_history", HIST_OFF="sl_history_off";
+const histBox=document.getElementById("histBox"), histList=document.getElementById("histList"), histToggle=document.getElementById("histToggle"), histClear=document.getElementById("histClear");
+function histOff(){try{return localStorage.getItem(HIST_OFF)==="1";}catch(_){return false;}}
+function histLoad(){
+  try{const a=JSON.parse(localStorage.getItem(HIST_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x.u==="string"&&["safe","warn","danger"].includes(x.v)).slice(0,20):[];}
+  catch(_){return [];}
+}
+function histSave(a){try{localStorage.setItem(HIST_KEY,JSON.stringify(a.slice(0,20)));}catch(_){}}
+function histKey(url){
+  try{const u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(url)?url:"https://"+url);
+    return /^https?:$/.test(u.protocol)?(u.host+(u.pathname==="/"?"":u.pathname)).slice(0,120):null;}
+  catch(_){return null;}
+}
+function histRecord(r){
+  if(histOff()||!r||r.error) return;
+  const u=histKey(r.url); if(!u) return;
+  const a=histLoad().filter(x=>x.u!==u); a.unshift({u,v:r.verdict,t:Date.now()}); histSave(a); renderHistory();
+}
+function renderHistory(){
+  const off=histOff(), items=off?[]:histLoad();
+  histBox.hidden=!off&&items.length===0;
+  histList.textContent="";
+  items.slice(0,8).forEach(x=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    b.type="button"; b.className="hist-item";
+    const dot=document.createElement("span"); dot.className="hdot "+x.v;
+    const sr=document.createElement("span"); sr.className="sr"; sr.setAttribute("data-i18n",""); sr.textContent=LABELS[x.v];
+    const t=document.createElement("span"); t.className="hist-url"; t.textContent=x.u; t.title=x.u;
+    b.append(dot,sr,t); b.addEventListener("click",()=>{document.getElementById("url").value=x.u;runCheck();});
+    li.appendChild(b); histList.appendChild(li);
+  });
+  histClear.hidden=off;
+  const label=off?"Turn on history":"Stop saving";
+  histToggle.dataset.en=label; histToggle.textContent=label;
+  reapplyLang();
+}
+histClear.addEventListener("click",()=>{try{localStorage.removeItem(HIST_KEY);}catch(_){} renderHistory();});
+histToggle.addEventListener("click",()=>{
+  try{ if(histOff()) localStorage.removeItem(HIST_OFF); else {localStorage.setItem(HIST_OFF,"1");localStorage.removeItem(HIST_KEY);} }catch(_){}
+  renderHistory();
+});
+
+/* ---------- opened from the phone's "Share" menu (PWA share target) ---------- */
+(function handleShare(){
+  const q=new URLSearchParams(location.search);
+  const raw=[q.get("url"),q.get("text"),q.get("title")].filter(Boolean).join(" ").trim();
+  if(!raw) return;
+  try{window.history.replaceState(null,"",location.pathname);}catch(_){}
+  document.getElementById("url").value=raw.replace(/\s+/g," ").slice(0,1000);
+  runCheck();
+})();
+
+/* offline shell + installable app */
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{});});
+}
+renderHistory();
+/* open the privacy page in the language the visitor is using */
+document.getElementById("footPrivacy").addEventListener("click",e=>{
+  e.currentTarget.href = (currentLang==="ja"||currentLang==="ne") ? "/privacy.html?lang="+currentLang : "/privacy.html";
+});
+
+/* init */
+captureStrings();
+(function restoreLanguage(){
+  let saved=""; try{saved=localStorage.getItem("sl_lang")||"";}catch(_){}
+  const q=new URLSearchParams(location.search).get("lang");
+  const m=location.pathname.match(/^\/(en|ja|ne)\//);
+  const code=q||(m&&m[1])||saved; if(!code||(code==="en"&&!m&&!q)) return;
+  const l=LANGS.find(x=>x[0]===code); if(l) setLanguage(l[0],l[1]);
+})();
+/* a message typed on a guide page arrives through this tab's storage, so it never appears in an address or a server log */
+(function fromGuide(){
+  let t=""; try{t=sessionStorage.getItem("sl_prefill")||""; sessionStorage.removeItem("sl_prefill");}catch(_){}
+  if(!t) return;
+  document.getElementById("url").value=t.replace(/\s+/g," ").slice(0,1000);
+  runCheck();
+})();
+document.getElementById("url").focus();
+</script>
+</body>
+</html>
