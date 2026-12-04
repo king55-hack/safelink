@@ -826,16 +826,16 @@ function runCheck(keepMsg){
 /* ---------- deeper check via the Cloudflare Worker (/api/check) ---------- */
 let checkSeq=0;
 async function enrich(r,input,my){
-  let s=null, limited=false;
+  let s=null, limited=false, daily=false;
   try{
     const res=await fetch("/api/check",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:input.replace(/[?#].*$/,"")}),signal:AbortSignal.timeout(15000)});
-    if(res.ok) s=await res.json(); else if(res.status===429) limited=true;
+    if(res.ok) s=await res.json(); else if(res.status===429){ limited=true; daily=((await res.json().catch(()=>({}))).error==="daily limit"); }
   }catch(_){}
   if(my!==checkSeq) return;                       // a newer check replaced this one
   delete r.pending;
   if(!s){
     if(limited){
-      const F=r.findings.concat([{sev:"info",title:"Deeper check paused",detail:"You've checked many links in a short time. Please wait a minute to run the deeper check again."}]);
+      const F=r.findings.concat([{sev:"info",title:"Deeper check paused",detail:daily?"You've reached today's limit for deeper checks. Please try again tomorrow.":"You've checked many links in a short time. Please wait a minute to run the deeper check again."}]);
       render(finalize(F,r.raw,r.host,r.url),true);
     } else render(r,true);
     return;
@@ -1056,6 +1056,8 @@ const NE_BUILTIN = {
  "This link can't be previewed.": "यो लिङ्कको पूर्वावलोकन गर्न सकिँदैन।",
  "Couldn't take a preview. The site may be offline or may block our server.": "पूर्वावलोकन बनाउन सकिएन। साइट अफलाइन वा हाम्रो सर्भरलाई ब्लक गरेको हुन सक्छ।",
  "Deeper check paused": "थप जाँच रोकिएको",
+ "You've reached today's limit for deeper checks. Please try again tomorrow.": "तपाईंको आजको थप जाँचको सीमा पुग्यो। कृपया भोलि फेरि प्रयास गर्नुहोस्।",
+ "Please confirm you're a person to see the preview.": "पूर्वावलोकन हेर्न कृपया तपाईं मान्छे हो भनी पुष्टि गर्नुहोस्।",
  "You've checked many links in a short time. Please wait a minute to run the deeper check again.": "तपाईंले छोटो समयमा धेरै लिङ्क जाँच्नुभयो। थप जाँच फेरि चलाउन कृपया एक मिनेट पर्खनुहोस्।",
  "No warning signs in the address": "ठेगानामा कुनै खतराका सङ्केत छैनन्",
  "The link's structure looks clean and ordinary.": "लिङ्कको बनोट सफा र सामान्य देखिन्छ।"
@@ -1183,6 +1185,8 @@ const JA_BUILTIN = {
  "This link can't be previewed.": "このリンクはプレビューできません。",
  "Couldn't take a preview. The site may be offline or may block our server.": "プレビューを作成できませんでした。サイトがオフラインか、当サーバーをブロックしている可能性があります。",
  "Deeper check paused": "詳細確認を一時停止中",
+ "You've reached today's limit for deeper checks. Please try again tomorrow.": "本日の詳細確認の上限に達しました。明日もう一度お試しください。",
+ "Please confirm you're a person to see the preview.": "プレビューを表示するには、人間であることを確認してください。",
  "You've checked many links in a short time. Please wait a minute to run the deeper check again.": "短時間に多くのリンクを確認しました。詳細確認を再度行うには、1分ほどお待ちください。",
  "This link bounces through a long chain of redirects, a common way to hide the real destination.": "このリンクは長いリダイレクトの連鎖を経由します。本当の行き先を隠すためによく使われる手口です。",
  "We couldn't reach this site": "このサイトに接続できませんでした",
@@ -1630,13 +1634,28 @@ function pvSay(msg,cls,spin){
   pvBody.appendChild(p); reapplyLang();
 }
 function hidePreview(){ pvSeq++; pvBox.hidden=true; pvBody.textContent=""; }
-async function showPreview(url){
+/* new previews need the bot check; cached ones come back straight away */
+let pvWidget=null;
+async function askHuman(url,my){
+  const ok=await loadTurnstile();
+  if(my!==pvSeq) return;
+  if(!ok||!window.turnstile){ pvSay("Preview isn't available right now. Please try again later.","err"); return; }
+  pvSay("Please confirm you're a person to see the preview.","");
+  const holder=document.createElement("div"); pvBody.appendChild(holder);
+  window.turnstile.ready(()=>{
+    if(my!==pvSeq) return;
+    pvWidget=window.turnstile.render(holder,{sitekey:TURNSTILE_SITE_KEY,callback:t=>{ if(my===pvSeq) showPreview(url,t); }});
+  });
+}
+async function showPreview(url,token){
   const my=++pvSeq;
+  if(pvWidget!==null&&window.turnstile){ try{window.turnstile.remove(pvWidget);}catch(_){} pvWidget=null; }
   pvBox.hidden=false; pvSay("Taking a preview\u2026","",true);
   pvBox.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
   try{
-    const res=await fetch("/api/preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url}),signal:AbortSignal.timeout(45000)});
+    const res=await fetch("/api/preview",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:url.replace(/[?#].*$/,""),token}),signal:AbortSignal.timeout(45000)});
     if(my!==pvSeq) return;
+    if(res.status===403&&!token){ askHuman(url,my); return; }
     if(res.status===429||res.status===503){ pvSay("Preview isn't available right now. Please try again later.","err"); return; }
     if(res.status===400){ pvSay("This link can't be previewed.","err"); return; }
     if(!res.ok){ pvSay("Couldn't take a preview. The site may be offline or may block our server.","err"); return; }

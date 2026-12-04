@@ -1,6 +1,6 @@
 import puppeteer from "@cloudflare/puppeteer";
 import { connect } from "cloudflare:sockets";
-import { PREVIEW_SKIP_TYPES, allowPreviewRequest, blockedReason, csvRow, sanitizeContact, parseInput, parseRdap, pageParams, parseVtStats, registrableDomain, sanitizeReport, summarizeCerts, timingSafeEqualBytes, vtUrlId, type CertSummary, type RdapInfo, type VtStats } from "./lib.ts";
+import { PREVIEW_SKIP_TYPES, allowPreviewRequest, blockedReason, csvRow, sanitizeContact, ipBucket, parseInput, parseRdap, pageParams, parseVtStats, registrableDomain, sanitizeReport, summarizeCerts, timingSafeEqualBytes, vtUrlId, type CertSummary, type RdapInfo, type VtStats } from "./lib.ts";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -20,6 +20,10 @@ export interface Env {
   BROWSER?: Fetcher;
   /** Daily cap on NEW previews (cached ones are free). Default 40 (the free Browser Run plan has 10 browser-minutes/day). */
   PREVIEW_DAILY_MAX?: string;
+  /** Optional daily caps (defaults: 150 checks and 10 new previews per visitor, 450 VirusTotal calls for the whole site) */
+  CHECK_IP_DAILY_MAX?: string;
+  PREVIEW_IP_DAILY_MAX?: string;
+  VT_DAILY_MAX?: string;
   /** Secret token that unlocks /admin (>= 16 chars; wrangler secret put ADMIN_TOKEN) */
   ADMIN_TOKEN?: string;
   /** D1 database holding community reports */
@@ -114,12 +118,36 @@ async function safeBrowsing(urls: string[], key: string | undefined): Promise<{ 
   }
 }
 
+/** Count one use against today's counter. false = today's cap is used up (nothing more is written then).
+ *  If the counter itself fails we let the request through: the per-minute limiters still apply. */
+async function takeQuota(db: D1Database | undefined, key: string, max: number): Promise<boolean> {
+  if (!db) return true;
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const row = await db.prepare("INSERT INTO usage_daily (day, key, n) VALUES (?, ?, 1) ON CONFLICT(day, key) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n").bind(day, key, max).first<{ n: number }>();
+    if (row && row.n === 1 && Math.random() < 0.05) // now and then, forget counters older than yesterday
+      await db.prepare("DELETE FROM usage_daily WHERE day < ?").bind(new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)).run();
+    return !!row;
+  } catch {
+    return true;
+  }
+}
+
+/** Per-visitor daily cap. The key is an HMAC of the address (or IPv6 /64) and the day, so no IP is stored. */
+async function takeVisitorQuota(request: Request, env: Env, what: string, max: number): Promise<boolean> {
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  if (!ip || !env.REPORT_SALT || env.REPORT_SALT.length < 16) return true;
+  const day = new Date().toISOString().slice(0, 10);
+  return takeQuota(env.DB, what + ":" + (await hmacHex(env.REPORT_SALT, what + "|" + ipBucket(ip) + "|" + day)), max);
+}
+
 /** One VirusTotal GET, cached for an hour (the free API allows only ~4 requests/minute). null = quota/outage. */
-async function vtGet(path: string, key: string): Promise<{ status: number; json: any } | null> {
+async function vtGet(path: string, key: string, spend: () => Promise<boolean>): Promise<{ status: number; json: any } | null> {
   const cache = caches.default;
   const cacheKey = new Request("https://vt-cache.safelink.invalid/" + (await sha256Hex(path))); // hashed: the cache never holds the link itself
   const hit = await cache.match(cacheKey);
   if (hit) return { status: Number(hit.headers.get("x-vt-status")), json: await hit.json() };
+  if (!(await spend())) return null; // whole-site daily budget used up
   try {
     const res = await fetch("https://www.virustotal.com/api/v3" + path, { headers: { "x-apikey": key, accept: "application/json" }, signal: AbortSignal.timeout(4000) });
     if (res.status === 429 || res.status >= 500 || res.status === 401 || res.status === 403) return null; // quota / bad key: never cache
@@ -132,12 +160,12 @@ async function vtGet(path: string, key: string): Promise<{ status: number; json:
 }
 
 /** Ask VirusTotal what its security engines say about the final URL (falls back to the domain if the URL is unknown). */
-async function virusTotal(finalUrl: string, host: string, key: string | undefined): Promise<({ checked: true } & VtStats) | { checked: false }> {
+async function virusTotal(finalUrl: string, host: string, key: string | undefined, spend: () => Promise<boolean>): Promise<({ checked: true } & VtStats) | { checked: false }> {
   if (!key) return { checked: false };
-  let r = await vtGet("/urls/" + vtUrlId(finalUrl), key);
+  let r = await vtGet("/urls/" + vtUrlId(finalUrl), key, spend);
   let stats = r?.status === 200 ? parseVtStats(r.json) : null;
   if (!stats && r?.status === 404) {
-    r = await vtGet("/domains/" + encodeURIComponent(registrableDomain(host)), key);
+    r = await vtGet("/domains/" + encodeURIComponent(registrableDomain(host)), key, spend);
     stats = r?.status === 200 ? parseVtStats(r.json) : null;
   }
   return stats ? { checked: true, ...stats } : { checked: false };
@@ -298,6 +326,8 @@ async function handleCheck(request: Request, env: Env): Promise<Response> {
   if (!start) return json({ error: "invalid url" }, 400);
   start.search = ""; start.hash = ""; // personal tokens often live in the query string; the address and path are enough to check
 
+  if (!(await takeVisitorQuota(request, env, "check", Number(env.CHECK_IP_DAILY_MAX) || 150))) return json({ error: "daily limit" }, 429);
+
   const redirects = await followRedirects(start);
   const last = redirects.chain.at(-1);
   const finalUrl = last ? last.url : start.href;
@@ -312,7 +342,7 @@ async function handleCheck(request: Request, env: Env): Promise<Response> {
     blocked ? Promise.resolve(null) : domainAge(finalHost),
     blocked ? Promise.resolve({ checked: false, threats: [] as string[] }) : safeBrowsing([...new Set([start.href, finalUrl])], env.SAFE_BROWSING_KEY),
     reportCount(env, [...new Set([start.hostname.toLowerCase(), finalHost.toLowerCase()])]),
-    blocked ? Promise.resolve({ checked: false as const }) : virusTotal(finalUrl, finalHost, env.VIRUSTOTAL_KEY),
+    blocked ? Promise.resolve({ checked: false as const }) : virusTotal(finalUrl, finalHost, env.VIRUSTOTAL_KEY, () => takeQuota(env.DB, "vt", Number(env.VT_DAILY_MAX) || 450)),
     tlsVerified ? certInfo(finalHost) : Promise.resolve(null),
     failed && failed.protocol === "https:" && !blockedReason(failed) ? tlsProblem(failed.hostname) : Promise.resolve(false),
   ]);
@@ -359,6 +389,12 @@ async function handlePreview(request: Request, env: Env): Promise<Response> {
   const cacheKey = new Request("https://preview-cache.safelink.invalid/" + (await sha256Hex(target.href)));
   const hit = await cache.match(cacheKey);
   if (hit) return json({ image: await hit.text(), cached: true });
+
+  // only a person may start a new browser: bots would otherwise use up the whole day's free previews
+  if (env.TURNSTILE_SECRET && !(await verifyTurnstile(body?.token, env.TURNSTILE_SECRET, request.headers.get("cf-connecting-ip") ?? ""))) {
+    return json({ error: "verification required" }, 403);
+  }
+  if (!(await takeVisitorQuota(request, env, "preview", Number(env.PREVIEW_IP_DAILY_MAX) || 10))) return json({ error: "daily limit" }, 429);
 
   // whole-site pace: the free Browser Run plan starts at most ~3 browsers per minute for the entire account
   if (env.PREVIEW_LIMITER) {

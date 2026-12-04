@@ -191,3 +191,16 @@ export function sanitizeContact(body: any): { ok: true; value: { kind: ContactKi
   const lang = /^[a-zA-Z-]{2,8}$/.test(String(body.lang ?? "")) ? String(body.lang).slice(0, 8) : "";
   return { ok: true, value: { kind, message, contact, lang } };
 }
+
+/* ---------------- daily caps ---------------- */
+
+/** What a per-visitor daily counter is keyed on: the IPv4 address, or the /64 network for IPv6
+ *  (one subscriber gets a whole /64, so counting single IPv6 addresses would be trivial to dodge). */
+export function ipBucket(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const [head, tail] = ip.toLowerCase().split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail ? tail.split(":") : [];
+  const full = tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
+  return full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}

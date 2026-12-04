@@ -94,6 +94,12 @@ With `VIRUSTOTAL_KEY` set, the Worker asks VirusTotal what its security engines 
 - Reporter codes are HMAC-SHA256 with the `REPORT_SALT` secret (IP + month). Without the secret a random value is stored, so nothing guessable is ever written. Changing the secret rotates all codes.
 - The server never downloads page bodies, follows at most 8 redirects, uses 4-5 s timeouts, refuses IP literals, credentials, non-standard ports and private names, and is rate limited per IP (`/api/check`, `/api/preview`, `/api/report`, `/api/contact`, admin).
 
+## Protection against bots
+
+- Per-minute limiters (`ratelimits`) are approximate, so there are also daily caps counted in D1 (`migrations/0004_usage_daily.sql`): `CHECK_IP_DAILY_MAX` (150) and `PREVIEW_IP_DAILY_MAX` (10) per visitor (HMAC of IP or IPv6 /64, needs `REPORT_SALT`), and `VT_DAILY_MAX` (450) VirusTotal calls for the whole site.
+- A new preview needs a Turnstile token when `TURNSTILE_SECRET` is set (cached previews do not).
+- For a flood of requests, add a Cloudflare WAF rate limiting rule on `/api/*` as well.
+
 ## Phone, sharing and history
 
 - **Share to SafeLink:** installed as an app (Android Chrome/Edge), SafeLink appears in the phone's Share menu, so a suspicious link in SMS/WhatsApp can be sent straight to it (`share_target` in `manifest.webmanifest`). iOS does not support this for web apps; use the in-page paste instead.

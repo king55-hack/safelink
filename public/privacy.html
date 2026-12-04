@@ -82,6 +82,7 @@
     </li>
     <li><strong>Safe preview (only if you press the button):</strong> our server opens the link in a remote Cloudflare browser (Browser Rendering) and sends you just a screenshot. Nothing from the site runs on your device. The screenshot is kept in a cache for up to an hour so repeated requests are quick.</li>
     <li><strong>Message check:</strong> when you paste a whole text message, its wording is analysed only on your device and the text is never sent. Only a link you choose to check is sent to our server.</li>
+    <li><strong>Protection against bots:</strong> we count how often each connection uses the deeper check and the preview per day, using a one-way code made with a secret key (never the IP address itself). Old counters are deleted. A new preview also asks you to pass a Cloudflare Turnstile check.</li>
     <li><strong>We do not store a list of the links you check.</strong> Before the deeper check, anything after “?” or “#” is removed from the link. Answers from the services above may be cached for up to a few hours under a hashed key (a scrambled code made from the link or domain) to save quota and time; they expire automatically. The link travels in the request body, not in the page address, but our host, Cloudflare, may keep ordinary server logs (technical details of requests).</li>
   </ul>
 
@@ -157,6 +158,7 @@
     </li>
     <li><strong>安全なプレビュー（ボタンを押したときのみ）：</strong>当サーバーがCloudflareのリモートブラウザ（Browser Rendering）でリンクを開き、スクリーンショットだけをお送りします。サイトのコードがお使いの端末で実行されることはありません。スクリーンショットは、再リクエストを速くするため最大1時間キャッシュされます。</li>
     <li><strong>メッセージの確認：</strong>メッセージ全文を貼り付けた場合、文面はお使いの端末上でのみ解析され、送信されることはありません。確認を押したリンクだけが当サーバーに送信されます。</li>
+    <li><strong>ボット対策：</strong>詳細確認とプレビューの1日あたりの利用回数を、秘密の鍵で作った元に戻せないコード（IPアドレスそのものではありません）で数えます。古い回数は削除されます。新しいプレビューには、Cloudflare Turnstileの確認も必要です。</li>
     <li><strong>確認したリンクの一覧は保存しません。</strong>「?」「#」以降は、詳細確認の前に取り除かれます。上記サービスからの回答は、クォータ節約と高速化のため、リンクまたはドメインのハッシュ値をキーにして最大数時間キャッシュされ、自動的に消えます。なお、ホスティング元のCloudflareが通常のサーバーログにアクセス先を記録することがあります。</li>
   </ul>
 
@@ -232,6 +234,7 @@
     </li>
     <li><strong>सुरक्षित पूर्वावलोकन (बटन थिच्दा मात्र):</strong> हाम्रो सर्भरले लिङ्क Cloudflare को रिमोट ब्राउजर (Browser Rendering) मा खोलेर तपाईंलाई स्क्रिनसट मात्र पठाउँछ। साइटको केही पनि तपाईंको डिभाइसमा चल्दैन। बारम्बार अनुरोध छिटो होस् भनेर स्क्रिनसट एक घण्टासम्म क्यासमा राखिन्छ।</li>
     <li><strong>मेसेज जाँच:</strong> तपाईंले पूरा मेसेज टाँस्दा त्यसको पाठ तपाईंकै डिभाइसमा मात्र विश्लेषण हुन्छ र कहिल्यै पठाइँदैन। तपाईंले जाँच्न छानेको लिङ्क मात्र हाम्रो सर्भरमा पठाइन्छ।</li>
+    <li><strong>बोटबाट सुरक्षा:</strong> प्रत्येक जडानले दिनमा कति पटक थप जाँच र पूर्वावलोकन प्रयोग गर्‍यो भनी गोप्य कुञ्जीले बनाइएको एकतर्फी कोड (IP ठेगाना होइन) बाट गन्छौं। पुराना गन्ती मेटिन्छन्। नयाँ पूर्वावलोकनका लागि Cloudflare Turnstile जाँच पनि पास गर्नुपर्छ।</li>
     <li><strong>तपाईंले जाँचेका लिङ्कको सूची हामी भण्डारण गर्दैनौं।</strong> थप जाँचअघि “?” वा “#” पछिको भाग हटाइन्छ। माथिका सेवाहरूका जवाफ कोटा र समय जोगाउन लिङ्क वा डोमेनबाट बनेको (हाश गरिएको) कुञ्जीमा केही घण्टासम्म क्यास हुन सक्छन्; ती आफैँ मेटिन्छन्। हाम्रो होस्ट Cloudflare ले सामान्य सर्भर लगमा अनुरोधको ठेगाना राख्न सक्छ।</li>
   </ul>
 

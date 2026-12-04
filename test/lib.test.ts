@@ -153,3 +153,11 @@ test("sanitizeContact validates the contact form", () => {
   const r = sanitizeContact({ kind: "mistake", message: "x".repeat(5000), contact: "a@b.c", lang: "ja" });
   assert.ok(r.ok && r.value.message.length === 2000 && r.value.lang === "ja");
 });
+
+import { ipBucket } from "../src/lib.ts";
+test("ipBucket groups IPv6 by /64", () => {
+  assert.equal(ipBucket("203.0.113.7"), "203.0.113.7");
+  assert.equal(ipBucket("2001:db8:1:2:aaaa:bbbb:cccc:dddd"), ipBucket("2001:0db8:0001:0002::1"));
+  assert.notEqual(ipBucket("2001:db8:1:2::1"), ipBucket("2001:db8:1:3::1"));
+  assert.equal(ipBucket("2001:db8::1"), "2001:db8:0:0::/64");
+});
